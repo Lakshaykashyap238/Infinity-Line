@@ -1,0 +1,43 @@
+.marquee {
+    width: 100%;
+    overflow: hidden;
+    background: #111;
+    color: white;
+    padding: 10px 0;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: scroll 20s linear infinite;
+}
+
+.marquee-group {
+    display: flex;
+    flex-shrink: 0;
+}
+
+.marquee-group span {
+    white-space: nowrap;
+    margin-right: 70px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Continuous movement */
+
+@keyframes scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Optional: hover par pause */
+
+.marquee:hover .marquee-track {
+    animation-play-state: paused;
+}

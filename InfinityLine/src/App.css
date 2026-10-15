@@ -1,0 +1,97 @@
+:root {
+    --header-height: 120px;
+
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: white;
+    font-family: Arial, Helvetica, sans-serif;
+ 
+}
+   
+
+
+
+/* =========================
+   HEADER SPACE
+========================= */
+
+.header-space {
+    position: relative;
+    width: 100%;
+    height: var(--header-height);
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header-wrapper {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: var(--header-height);
+
+    z-index: 1000;
+}
+
+
+/* =========================
+   HEADER FIXED ON UP-SCROLL
+========================= */
+
+.header-wrapper.header-fixed {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+main {
+    margin: 0;
+    padding: 0;
+}
+/* Tablet: navbar ~66px + categories 50px */
+@media (max-width: 991px) {
+  :root {
+    --header-height: 116px;
+  }
+}
+
+/* Mobile: categories hidden, navbar only */
+@media (max-width: 767px) {
+  :root {
+    --header-height: 60px;
+  }
+}
+
+/* Very small phones: search wraps to a second row */
+@media (max-width: 360px) {
+  :root {
+    --header-height: 100px;
+  }
+}

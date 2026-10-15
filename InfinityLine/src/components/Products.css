@@ -1,0 +1,544 @@
+body {
+    font-family: inherit;
+}
+
+.products-section {
+    width: 100%;
+    padding: 0 clamp(12px, 3vw, 40px);
+    background: #fff;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   HEADING
+========================================= */
+
+.products-heading {
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: clamp(20px, 3vw, 35px);
+}
+
+.products-heading h2 {
+    margin: 0;
+    font-size: clamp(20px, 2.4vw, 24px);
+    color: #111;
+    font-weight: 500;
+}
+
+.products-heading span {
+    display: block;
+    margin-top: 8px;
+    color: #777;
+    font-size: clamp(12px, 1.5vw, 16px);
+    font-weight: 200;
+}
+
+
+/* =========================================
+   OUTER CARDS CONTAINER
+   3 CARDS PER ROW ON DESKTOP
+========================================= */
+
+.products-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+
+/* =========================================
+   OUTER CARD
+========================================= */
+
+.product-outer-card {
+    min-width: 0;
+    background: #fff;
+
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+
+    padding: 10px;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   OUTER CARD HEADING
+========================================= */
+
+.outer-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 14px;
+    padding: 2px 2px 10px;
+
+    border-bottom: 1px solid #eeeeee;
+}
+
+.outer-card-heading h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 200;
+    color: #1c1b1b;
+
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.outer-card-heading span {
+    flex-shrink: 0;
+    font-size: 13px;
+    color:rgb(5, 5, 129);
+    cursor: pointer;
+}
+
+.outer-card-heading span:hover {
+    color: rgb(7, 7, 181);
+    text-decoration: underline;
+    text-decoration-thickness: 1.18px;
+}
+
+
+/* =========================================
+   INNER PRODUCTS
+   2 x 2 = 4 PRODUCTS
+========================================= */
+
+.inner-products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+
+/* =========================================
+   INNER PRODUCT CARD
+========================================= */
+
+.inner-product-card {
+    min-width: 0;
+    padding:5px 10px;
+    background: #fff;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.10);
+    border-radius: 6px;
+
+    overflow: hidden;
+
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+
+/* =========================================
+   PRODUCT IMAGE
+   aspect-ratio keeps the shape on every
+   screen (replaces the fixed 220px height)
+========================================= */
+
+.product-image {
+    width: 100%;
+    aspect-ratio: 4/ 5;
+
+    overflow: hidden;
+    background: #ffff;
+    cursor: pointer;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+    object-fit: contain;
+
+    transition: transform 0.35s ease;
+}
+
+
+/* =========================================
+   DISCOUNT BADGE
+========================================= */
+
+.product-discount {
+    margin-top: 4px;
+    margin-bottom: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+    color: #cc0c39;
+
+    display: block;
+}
+
+
+/* =========================================
+   PRODUCT INFORMATION
+========================================= */
+
+.product-name-heading {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    margin: 0;
+
+    color: rgb(15, 15, 148);
+    font-size: clamp(12px, 3vw, 14px);
+    font-weight: 300;
+    line-height: 1.4;
+
+    cursor: pointer;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+}
+
+.product-name-heading:hover {
+    color: rgb(6, 6, 144);
+    text-decoration: underline;
+    text-decoration-thickness: 1.18px;
+}
+
+.product-category {
+    margin: 0 0 4px;
+
+    color: #888;
+    font-size: 9px;
+    font-weight: 500;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* =========================================
+   RATING (average stars + ratings count)
+   The star size is set inline by the
+   StarRating component, so the media
+   queries below use !important to resize it
+========================================= */
+
+.product-card-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 7px;
+}
+
+.product-card-rating-count {
+    color: #007185;
+    font-size: 12px;
+}
+
+/* Keep the star colors even if older CSS tries to override them */
+.product-card-rating .star-rating-fill {
+    color: #ffa41c !important;
+    -webkit-text-fill-color: #ffa41c !important;
+}
+
+.product-card-rating .star-rating-empty {
+    color: #d5d9d9 !important;
+    -webkit-text-fill-color: #d5d9d9 !important;
+}
+.product-card-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.product-card-rating-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: #414242ef;
+}
+
+.product-card-rating-count {
+    font-size: 13px;
+    color: #007185;
+}
+
+/* =========================================
+   PRICE
+========================================= */
+
+.price {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;           /* long prices wrap instead of overflowing */
+    gap: 2px 6px;
+    margin-top: 7px;
+}
+
+.price strong {
+    color: #111;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.price del {
+    color: #999;
+    font-size: 10px;
+}
+
+
+/* =========================================
+   LIMITED TIME DEAL
+========================================= */
+
+.limited-deal {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 7px;
+
+    color: #c40000;
+    font-size: 12px;
+    font-weight: bold;
+
+    white-space: nowrap;
+}
+
+.deal-icon {
+    font-size: 10px;
+}
+
+
+/* =========================================
+   LARGE LAPTOP / SMALL DESKTOP
+========================================= */
+
+@media (max-width: 1199px) {
+    .products-container {
+        gap: 10px;
+    }
+
+    .product-outer-card {
+        padding: 0 12px;
+    }
+
+    .inner-products-grid {
+        gap: 10px;
+    }
+}
+
+
+/* =========================================
+   TABLET: 2 OUTER CARDS PER ROW
+========================================= */
+
+@media (max-width: 991px) {
+    .products-section {
+        padding-top: 20px;
+        padding-bottom: 30px;
+    }
+
+    .products-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .product-outer-card {
+        padding: 12px;
+    }
+
+    .outer-card-heading {
+        margin-bottom: 10px;
+    }
+
+    .outer-card-heading h3 {
+        font-size: 15px;
+    }
+
+    .outer-card-heading span {
+        font-size: 12px;
+        color: #111;
+    }
+
+    .inner-products-grid {
+        gap: 10px;
+    }
+}
+
+
+/* =========================================
+   LARGE PHONES
+========================================= */
+
+@media (max-width: 767px) {
+      .products-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .product-outer-card {
+        padding: 10px;
+    }
+
+    .inner-products-grid {
+        gap: 8px;
+    }
+
+    .product-discount {
+        font-size: 12px;
+    }
+
+    .product-card-rating .star-rating {
+        font-size: 13px !important;
+        letter-spacing: 1px;
+    }
+
+    .product-card-rating-count {
+        font-size: 12px;
+    }
+    .product-card-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.product-card-rating-value {
+    font-size: 13px;
+    font-weight: 600;
+   
+}
+
+.product-card-rating-count {
+    font-size: 13px;
+ 
+}
+}
+
+
+/* =========================================
+   MOBILE: still 2 OUTER CARDS PER ROW
+========================================= */
+
+@media (max-width: 550px) {
+    .products-section {
+        padding: 16px 10px 24px;
+    }
+
+    .products-container {
+        gap: 8px;
+    }
+
+    .product-outer-card {
+        padding: 8px;
+        border-radius: 7px;
+    }
+
+    .outer-card-heading {
+        padding-bottom: 8px;
+    }
+
+    .outer-card-heading h3 {
+        font-size: 13px;
+    }
+
+   
+
+    .inner-products-grid {
+        gap: 6px;
+    }
+
+    .product-info {
+        padding: 7px;
+    }
+
+    .product-category {
+        font-size: 8px;
+    }
+
+    .product-name-heading {
+        font-size: 11px;
+    }
+
+    .product-discount {
+        margin-bottom: 4px;
+        font-size: 10px;
+    }
+
+    .product-card-rating {
+        margin-top: 5px;
+        gap: 4px;
+    }
+
+    .product-card-rating .star-rating {
+        font-size: 14px !important;
+        letter-spacing: 0.5px;
+    }
+
+    .product-card-rating-count {
+        font-size: 13px;
+    }
+
+
+.product-card-rating-value {
+    font-size: 13px;
+    font-weight: 600;
+   
+}
+
+
+    .price {
+        gap: 2px 4px;
+        margin-top: 5px;
+    }
+
+    .price strong {
+        font-size: 13px;
+    }
+
+    .price del {
+        font-size: 9px;
+    }
+
+    .limited-deal {
+        margin-top: 5px;
+        font-size: 9px;
+    }
+}
+
+
+/* =========================================
+   SMALL PHONES: 1 OUTER CARD PER ROW
+   (two columns get too narrow below ~380px)
+========================================= */
+
+@media (max-width: 380px) {
+    .products-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .outer-card-heading h3 {
+        font-size: 14px;
+    }
+
+    .outer-card-heading span {
+        display: block;
+    }
+
+    .inner-products-grid {
+        gap: 8px;
+    }
+
+    .product-card-rating .star-rating {
+        font-size: 12px !important;
+    }
+}

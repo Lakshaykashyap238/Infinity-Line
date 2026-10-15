@@ -1,0 +1,54 @@
+.rate-product {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rate-product-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rate-product-stars {
+  display: flex;
+  align-items: center;
+}
+
+.rate-star {
+  background: none;
+  border: 0;
+  padding: 0 1px;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.rate-product-text {
+  font-size: 13px;
+  color: #565959;
+}
+
+@media (max-width: 768px) {
+  .rate-star {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .rate-product {
+    gap: 4px 8px;
+  }
+
+  .rate-product-title {
+    font-size: 13px;
+  }
+
+  .rate-star {
+    font-size: 22px;
+  }
+
+  .rate-product-text {
+    font-size: 12px;
+  }
+}

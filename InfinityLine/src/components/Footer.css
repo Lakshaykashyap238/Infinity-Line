@@ -1,0 +1,195 @@
+/* =========================
+   BACK TO TOP
+========================= */
+
+.back-to-top {
+    width: 100%;
+    height: 50px;
+
+    border: none;
+
+    background: #37475a;
+    color: white;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+    margin-top:40px;
+}
+
+.back-to-top:hover {
+    background: #485769;
+}
+
+
+/* =========================
+   MAIN FOOTER
+========================= */
+
+.footer-main {
+    width: 100%;
+
+    background: #232f3e;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 50px;
+
+    padding: 50px 15%;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   FOOTER COLUMNS
+========================= */
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-column h3 {
+    margin: 0 0 18px;
+
+    color: white;
+
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.footer-column a {
+    width: fit-content;
+
+    margin-bottom: 12px;
+
+    color: #ddd;
+
+    font-size: 14px;
+
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+    
+}
+
+.footer-column a:hover {
+    color: white;
+    text-decoration: underline;
+}
+.footer-column li{
+    list-style: none;
+    width: fit-content;
+
+    margin-bottom: 12px;
+
+    color: #ddd;
+
+    font-size: 14px;
+
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+/* =========================
+   FOOTER BOTTOM
+========================= */
+
+.footer-bottom {
+    background: #131a22;
+
+    min-height: 100px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    color: white;
+}
+
+.footer-bottom h2 {
+    margin: 0 0 8px;
+
+    font-size: 24px;
+    letter-spacing: 0.5px;
+}
+
+.footer-bottom p {
+    margin: 0;
+
+    color: #aaa;
+
+    font-size: 13px;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 800px) {
+
+    .footer-main {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+        padding: 40px 8%;
+    }
+    .footer-bottom h2{
+       font-size: 20px;
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .back-to-top {
+        height: 45px;
+        font-size: 13px;
+    }
+
+    .footer-main {
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 35px 20px;
+
+        padding: 35px 20px;
+    }
+
+    .footer-column h3 {
+        font-size: 14px;
+        margin-bottom: 14px;
+    }
+
+    .footer-column a {
+        font-size: 12px;
+        margin-bottom: 9px;
+    }
+
+    .footer-bottom {
+        min-height: 90px;
+    }
+
+    .footer-bottom h2 {
+        font-size: 18px;
+    }
+
+    .footer-bottom p {
+        font-size: 11px;
+    }
+
+}

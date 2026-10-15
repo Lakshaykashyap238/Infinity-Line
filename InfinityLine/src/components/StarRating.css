@@ -1,0 +1,17 @@
+.star-rating {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+.star-row { display: inline-flex; gap: 1px; }
+.star-empty { color: #dddddd; }
+.star-filled {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  color: #f67710 !important;
+  -webkit-text-fill-color: #ff7e1c !important;      
+  white-space: nowrap;
+}
+.star-filled .star-row { flex-shrink: 0; }

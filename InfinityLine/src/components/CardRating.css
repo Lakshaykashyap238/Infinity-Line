@@ -1,0 +1,46 @@
+.card-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.card-rating-count {
+  color: #007185;
+  font-size: 12px;
+}
+
+/* Keep the star colors even if older CSS tries to override them */
+.card-rating .star-rating-fill {
+  color: #ffa41c !important;
+  -webkit-text-fill-color: #ffa41c !important;
+}
+
+.card-rating .star-rating-empty {
+  color: #d5d9d9 !important;
+  -webkit-text-fill-color: #d5d9d9 !important;
+}
+
+/* The star size is set inline by StarRating, so !important is needed */
+@media (max-width: 767px) {
+  .card-rating .star-rating {
+    font-size: 13px !important;
+    letter-spacing: 1px;
+  }
+}
+
+@media (max-width: 550px) {
+  .card-rating {
+    margin-top: 5px;
+    gap: 4px;
+  }
+
+  .card-rating .star-rating {
+    font-size: 11px !important;
+    letter-spacing: 0.5px;
+  }
+
+  .card-rating-count {
+    font-size: 11px;
+  }
+}

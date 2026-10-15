@@ -1,0 +1,152 @@
+/* =========================================
+   Search results toolbar (count + sort)
+========================================= */
+
+.search-results-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 0;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #e3e6e6;
+}
+
+.search-results-count {
+  margin: 0;
+  font-size: 15px;
+  color: #565959;
+}
+
+.search-results-count strong {
+  color: #0f1111;
+}
+
+.search-results-count span {
+  color: #c45500;
+  font-weight: 600;
+}
+
+.search-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #565959;
+}
+
+.search-sort select {
+  padding: 7px 10px;
+  font-size: 14px;
+  color: #0f1111;
+  background: #f0f2f2;
+  border: 1px solid #d5d9d9;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.search-sort select:focus {
+  outline: 2px solid #007185;
+  outline-offset: 1px;
+}
+
+/* =========================================
+   Link cards (keep the card look, remove link styling)
+========================================= */
+
+a.search-product-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =========================================
+   "Oops! Product not found" page
+========================================= */
+
+.search-notfound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 40px 16px 64px;
+}
+
+.search-notfound-dog,
+.search-notfound-photo {
+  margin-bottom: 8px;
+}
+
+.search-notfound-photo {
+  height: auto;
+  object-fit: contain;
+  /* the photo has a white background; this lets it blend into the page */
+  mix-blend-mode: multiply;
+}
+
+.search-notfound h3 {
+  margin: 8px 0 6px;
+  font-size: 26px;
+  color: #0f1111;
+}
+
+.search-notfound-message {
+  margin: 0 0 18px;
+  max-width: 520px;
+  font-size: 16px;
+  color: #565959;
+  line-height: 1.5;
+}
+
+.search-notfound-message span {
+  color: #0f1111;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.search-notfound-tips {
+  margin: 0 0 24px;
+  padding: 14px 20px;
+  max-width: 440px;
+  text-align: left;
+  font-size: 14px;
+  color: #565959;
+  line-height: 1.7;
+  background: #f7f8f8;
+  border: 1px solid #e3e6e6;
+  border-radius: 10px;
+}
+
+.search-notfound-tips strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #0f1111;
+}
+
+.search-notfound-tips ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.search-notfound-button {
+  display: inline-block;
+  padding: 11px 28px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #0f1111;
+  text-decoration: none;
+  background: #ffd814;
+  border: 1px solid #fcd200;
+  border-radius: 999px;
+}
+
+.search-notfound-button:hover {
+  background: #f7ca00;
+}
+
+.search-empty-query {
+  padding: 48px 16px;
+  text-align: center;
+  color: #565959;
+}

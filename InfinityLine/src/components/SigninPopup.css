@@ -1,0 +1,149 @@
+.signin-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 16px;
+}
+
+.signin-popup {
+  position: relative;
+  width: min(400px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 14px;
+  padding: 28px 26px 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.signin-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: #555;
+  display: flex;
+  padding: 4px;
+}
+
+.signin-close:hover {
+  color: #000;
+}
+
+.signin-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.signin-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #111;
+}
+
+.signin-header h2 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+.signin-header p {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.signin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.signin-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.signin-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 0 12px;
+  height: 44px;
+  color: #555;
+}
+
+.signin-input:focus-within {
+  border-color: #111;
+}
+
+.signin-input input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  font-size: 14px;
+  background: transparent;
+  min-width: 0;
+}
+
+.signin-password-toggle {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  color: #555;
+  padding: 0;
+}
+
+.signin-error {
+  margin: 0;
+  color: #c00;
+  font-size: 13px;
+}
+
+.signin-button {
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: #111;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.signin-button:hover {
+  background: #333;
+}
+
+.signin-signup {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+}
+
+.signin-signup button {
+  background: none;
+  border: 0;
+  margin-left: 6px;
+  font-weight: 600;
+  color: #111;
+  cursor: pointer;
+  text-decoration: underline;
+}
