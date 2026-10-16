@@ -3,21 +3,20 @@
 ========================= */
 
 .back-to-top {
+    display: block;
     width: 100%;
     height: 50px;
+    margin-top: 40px;
 
     border: none;
-
     background: #37475a;
     color: white;
 
     font-size: 14px;
     font-weight: 500;
-
     cursor: pointer;
 
     transition: background 0.2s ease;
-    margin-top:40px;
 }
 
 .back-to-top:hover {
@@ -27,21 +26,22 @@
 
 /* =========================
    MAIN FOOTER
+   Same padding on the left and right.
+   Columns are sized to their content and grouped in the centre,
+   so the space on the left and right is always equal.
 ========================= */
 
 .footer-main {
     width: 100%;
-
+    box-sizing: border-box;
     background: #232f3e;
 
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, auto);
+    justify-content: center;
+    gap: 40px clamp(40px, 7vw, 120px);
 
-    gap: 50px;
-
-    padding: 50px 15%;
-
-    box-sizing: border-box;
+    padding: 50px 10%;
 }
 
 
@@ -52,50 +52,45 @@
 .footer-column {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;   /* links start at the left of the column */
 }
 
 .footer-column h3 {
+    align-self: center;        /* heading centred over its links */
     margin: 0 0 18px;
 
     color: white;
-
     font-size: 17px;
     font-weight: 600;
+    text-align: center;
+}
+
+.footer-column ul {
+    margin: 0;
+    padding: 0;
 }
 
 .footer-column a {
     width: fit-content;
-
     margin-bottom: 12px;
 
     color: #ddd;
-
     font-size: 14px;
-
     text-decoration: none;
 
     transition: color 0.2s ease;
-    
 }
 
 .footer-column a:hover {
     color: white;
     text-decoration: underline;
 }
-.footer-column li{
+
+.footer-column li {
     list-style: none;
     width: fit-content;
-
-    margin-bottom: 12px;
-
-    color: #ddd;
-
-    font-size: 14px;
-
-    text-decoration: none;
-
-    transition: color 0.2s ease;
 }
+
 
 /* =========================
    FOOTER BOTTOM
@@ -103,56 +98,52 @@
 
 .footer-bottom {
     background: #131a22;
-
     min-height: 100px;
+    padding: 20px 16px;
+    box-sizing: border-box;
 
     display: flex;
     flex-direction: column;
-
     justify-content: center;
     align-items: center;
 
     text-align: center;
-
     color: white;
 }
 
 .footer-bottom h2 {
     margin: 0 0 8px;
-
     font-size: 24px;
     letter-spacing: 0.5px;
 }
 
 .footer-bottom p {
     margin: 0;
-
     color: #aaa;
-
     font-size: 13px;
 }
 
 
 /* =========================
-   TABLET
+   TABLET  (up to 800px) → 2 columns
 ========================= */
 
 @media (max-width: 800px) {
 
     .footer-main {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 40px;
+        grid-template-columns: repeat(4, auto);
+        gap: 40px 80px;
         padding: 40px 8%;
     }
-    .footer-bottom h2{
-       font-size: 20px;
-    }
 
+    .footer-bottom h2 {
+        font-size: 20px;
+    }
 }
 
 
 /* =========================
-   MOBILE
+   MOBILE  (up to 768px) → 2 columns
 ========================= */
 
 @media (max-width: 768px) {
@@ -161,35 +152,45 @@
         height: 45px;
         font-size: 13px;
     }
-
+ 
     .footer-main {
-        grid-template-columns: repeat(2, 1fr);
-
-        gap: 35px 20px;
-
+        grid-template-columns: 1fr 1fr;
+        justify-items: center;     /* keeps each column centred in its half */
+        gap: 35px 16px;
         padding: 35px 20px;
     }
-
+ 
     .footer-column h3 {
         font-size: 14px;
         margin-bottom: 14px;
     }
-
+ 
     .footer-column a {
         font-size: 12px;
         margin-bottom: 9px;
     }
-
+ 
     .footer-bottom {
         min-height: 90px;
     }
-
+ 
     .footer-bottom h2 {
         font-size: 18px;
     }
-
+ 
     .footer-bottom p {
         font-size: 11px;
     }
+}
 
+/* =========================
+   SMALL PHONES  (up to 380px) → 1 column, centred block
+========================= */
+
+@media (max-width: 380px) {
+
+    .footer-main {
+        grid-template-columns: auto;
+        justify-content: center;
+    }
 }

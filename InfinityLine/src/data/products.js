@@ -1415,7 +1415,7 @@ sizes:["S","M","L","XL","2XL","3XL"],
        
     category: "ladies",
     gender: "ladies",
-    image: "/images/producing1.avif",
+    image: "/images/ladiescottontop1.jpg",
     price: 699,
     oldPrice: 999,
     discount: "30% OFF",
@@ -1451,11 +1451,11 @@ sizes:["S","M","L","XL","2XL","3XL"],
 },
     colors:[
       {
-        name:"Black",
-        value:"#111111",
-        image:"/images/",
-         sideImage:"/images/",
-        backImage:"/images/"
+        name:"Purple pink",
+        value:"#e295c7ff",
+        image:"/images/ladiescottontop1.jpg",
+         sideImage:"/images/ladiescottontopfullimage.jpg",
+        backImage:"/images/ladiescottontopback.jpg"
       },
       {
         name:"White",

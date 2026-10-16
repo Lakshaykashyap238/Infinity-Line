@@ -2,6 +2,8 @@ import { useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { products } from "../data/products";
+import StarRating from "./StarRating";
+import { getProductStats } from "../services/reviews";
 import "./Recommendedproducts.css";
 
 const normalize = (value) =>
@@ -34,6 +36,23 @@ const getTypeCategories = (product) => {
     .map(normalize)
     .filter((category) => !GENERIC_CATEGORIES.includes(category));
 };
+
+// Average rating on a recommended card
+// (hidden until the product has at least one rating)
+function CardRating({ product }) {
+  const stats = getProductStats(product);
+
+  if (stats.reviewCount === 0) return null;
+
+  return (
+    <span className="recommended-rating">
+      <StarRating value={stats.rating} size={14} />
+      <span className="recommended-rating-count">
+        {stats.reviewCount.toLocaleString("en-IN")}
+      </span>
+    </span>
+  );
+}
 
 /*
  * "Recommended products for you"
@@ -127,6 +146,9 @@ function RecommendedProducts({ currentProduct, limit = 10 }) {
 
             <div className="recommended-info">
               <span className="recommended-name">{item.name}</span>
+
+              {/* RATING (average of all user ratings) */}
+              <CardRating product={item} />
 
               {item.discount && (
                 <span className="recommended-discount">{item.discount}</span>
