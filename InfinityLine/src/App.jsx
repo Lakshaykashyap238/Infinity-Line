@@ -118,14 +118,13 @@ function AppContent() {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
 
-      // Page ke top par normal header
+    
       if (currentScrollY <= 0) {
         setHeaderFixed(false);
         lastScrollY.current = currentScrollY;
         return;
       }
 
-      // DOWN → header normal document ke saath scroll kare
       if (currentScrollY > lastScrollY.current) {
         setHeaderFixed(false);
       }
