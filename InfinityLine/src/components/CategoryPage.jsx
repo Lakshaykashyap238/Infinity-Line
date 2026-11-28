@@ -1,153 +1,109 @@
-import { useNavigate, useParams } from "react-router-dom";
-import { products } from "../data/products";
-import CardRating from "./CardRating";
+
+import { useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+
+import ProductCard from "./ProductCard";
+import { fetchProducts } from "../services/productsApi";
+import Loader from "./Loader";
 
 import "./CategoryPage.css";
 
-function CategoryPage() {
-
-  const { category } = useParams();
-  const navigate = useNavigate();
-
-
-  
-  const selectedCategory = category
-    ?.toLowerCase()
+// "T Shirts" -> "t-shirts"
+const normalize = (value) =>
+  String(value ?? "")
+    .toLowerCase()
+    .trim()
     .replace(/\s+/g, "-");
 
+function CategoryPage() {
+  const { category } = useParams();
 
- 
-  const categoryProducts = products.filter((product) => {
+  const [loading, setLoading] = useState(true);
+  const [products, setProducts] = useState([]);
+  const [error, setError] = useState("");
 
-    let productCategories = [];
+  useEffect(() => {
+    let isMounted = true;
 
-    if (Array.isArray(product.category)) {
+    const loadProducts = async () => {
+      try {
+        setLoading(true);
+        setError("");
 
-      productCategories = product.category;
+        const data = await fetchProducts();
 
-    } else if (product.category) {
+        if (isMounted) {
+          setProducts(Array.isArray(data) ? data : []);
+        }
+      } catch (err) {
+        console.error("Category products fetch error:", err);
 
-      productCategories = [product.category];
+        if (isMounted) {
+          setError("Unable to load products. Please try again.");
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    };
 
-    }
+    loadProducts();
 
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
-  
-  
-    const normalizedCategories = productCategories.map(
-      (item) =>
-        item
-          ?.toLowerCase()
-          .replace(/\s+/g, "-")
+  // Show loader while API is fetching products
+  if (loading) {
+    return <Loader />;
+  }
+
+  if (error) {
+    return (
+      <section className="category-page">
+        <p>Unable to load products: {error}</p>
+      </section>
     );
+  }
 
+  const selectedCategory = normalize(category);
 
-   
-    const productGender = product.gender
-      ?.toLowerCase()
-      .replace(/\s+/g, "-");
+  // Existing category and gender filtering preserved
+  const categoryProducts = products.filter((product) => {
+    const productCategories = Array.isArray(product.category)
+      ? product.category
+      : product.category
+        ? [product.category]
+        : [];
 
+    const normalizedCategories = productCategories.map(normalize);
+    const productGender = normalize(product.gender);
 
     return (
       normalizedCategories.includes(selectedCategory) ||
       productGender === selectedCategory
     );
-
   });
-
 
   return (
     <section className="category-page">
-
-
-
-      <div className="category-products">
-
+      <div className="product-grid">
         {categoryProducts.map((product) => (
-
-          <div
-            className="product-card"
+          <ProductCard
             key={product.id}
-            onClick={() =>
-              navigate(`/product/${product.id}`)
-            }
-          >
-
-
-
-            <div className="product-image">
-
-              <img
-                src={product.image}
-                alt={product.name}
-                className={`product-main-image product-image-${product.id}`}
-              />
-
-            </div>
-
-
-         
-
-            <div className="product-info">
-
-              <div
-                className="category-name-heading"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  navigate(`/product/${product.id}`);
-                }}
-              >
-                {product.name}
-              </div>
-
-
-                 {renderRating()}
-              <CardRating product={product} />
-
-
-              {product.discount && (
-
-                <div className="product-discount">
-                  {product.discount}
-                </div>
-
-              )}
-
-              <div className="price">
-
-                <strong>
-                  ₹{product.price.toFixed(2)}
-                </strong>
-
-                {product.oldPrice && (
-
-                  <del>
-                    ₹{product.oldPrice.toFixed(2)}
-                  </del>
-
-                )}
-
-              </div>
-
-
-            </div>
-
-          </div>
-
+            product={product}
+            showAddToCart={true}
+          />
         ))}
 
-
         {categoryProducts.length === 0 && (
-
           <div className="no-products">
             No products available in this category.
           </div>
-
         )}
-
       </div>
-
-
     </section>
   );
 }

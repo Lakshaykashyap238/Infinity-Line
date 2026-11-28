@@ -1,7 +1,10 @@
+
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { products } from "../data/products";
-import { RefreshCcw,} from "lucide-react";
+import { RefreshCcw } from "lucide-react";
+import { getOrderById } from "../services/ordersApi";
+import Loader from "./Loader";
 import "./orders.css";
 
 function OrderDetails() {
@@ -9,44 +12,82 @@ function OrderDetails() {
   const navigate = useNavigate();
 
   const [order, setOrder] = useState(null);
-  const[invoiceOpen, setInvoiceOpen]=useState(false);
-  /* =========================================================
-     LOAD ORDER FROM LOCAL STORAGE
-     ========================================================= */
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  // -----------------------------------------
+  // FETCH ORDER FROM MONGODB
+  // -----------------------------------------
 
   useEffect(() => {
-    const savedOrders =
-      JSON.parse(localStorage.getItem("infinityLineOrders")) || [];
+    let isMounted = true;
 
-    const decodedOrderId = decodeURIComponent(orderId || "");
+    const fetchOrderDetails = async () => {
+      try {
+        setLoading(true);
+        setError("");
+        setOrder(null);
 
-    const foundOrder = savedOrders.find(
-      (item) => String(item.orderId) === String(decodedOrderId)
-    );
+        const response = await getOrderById(orderId);
 
-    setOrder(foundOrder || null);
+        // Supports { success: true, order: {...} }
+        // and a direct order object response.
+        const fetchedOrder =
+          response.order || response.data || response;
+
+        if (!fetchedOrder || !fetchedOrder.orderId) {
+          throw new Error("Order details could not be found.");
+        }
+
+        if (isMounted) {
+          setOrder(fetchedOrder);
+        }
+      } catch (err) {
+        console.error("Failed to fetch order details:", err);
+
+        if (isMounted) {
+          setError(
+            err.message || "Unable to load order details. Please try again."
+          );
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    if (orderId) {
+      fetchOrderDetails();
+    } else {
+      setError("Invalid order number.");
+      setLoading(false);
+    }
+
+    return () => {
+      isMounted = false;
+    };
   }, [orderId]);
 
-  /* =========================================================
-     PRODUCT NAVIGATION
-     ========================================================= */
+  // -----------------------------------------
+  // PRODUCT NAVIGATION
+  // -----------------------------------------
 
- 
   const handleBuyAgain = (item) => {
-  const productId = item.id || item.productId;
+    const productId = item.productId || item.id;
 
-  if (!productId) return;
+    if (!productId) return;
 
-  const color = item.selectedColor || "";
+    const color = item.selectedColor || "";
 
-  navigate(
-    `/product/${productId}?color=${encodeURIComponent(color)}`
-  );
-};
+    navigate(
+      `/product/${productId}?color=${encodeURIComponent(color)}`
+    );
+  };
 
-  /* =========================================================
-     DATE FORMAT
-     ========================================================= */
+  // -----------------------------------------
+  // DATE FORMAT
+  // -----------------------------------------
 
   const formatDate = (date) => {
     if (!date) return "—";
@@ -64,47 +105,37 @@ function OrderDetails() {
     });
   };
 
-  /* =========================================================
-     GET ADDRESS
-     ========================================================= */
+  // -----------------------------------------
+  // ADDRESS
+  // -----------------------------------------
 
   const getAddress = () => {
-    return (
-      order?.address ||
-      order?.shippingAddress ||
-      order?.deliveryAddress ||
-      {}
-    );
+    return order?.address || {};
   };
 
-  /* =========================================================
-     GET ORDER ITEMS
-     ========================================================= */
+  // -----------------------------------------
+  // ORDER ITEMS
+  // -----------------------------------------
 
   const getOrderItems = () => {
-    return (
-      order?.items ||
-      order?.products ||
-      order?.orderItems ||
-      []
-    );
+    return Array.isArray(order?.items) ? order.items : [];
   };
 
-  /* =========================================================
-     PRODUCT DATA
-     ========================================================= */
+  // -----------------------------------------
+  // PRODUCT DATA FALLBACK
+  // -----------------------------------------
 
   const getProduct = (item) => {
-    const productId = item.id || item.productId;
+    const productId = item.productId || item.id;
 
     return products.find(
       (product) => String(product.id) === String(productId)
     );
   };
 
-  /* =========================================================
-     PRODUCT IMAGE
-     ========================================================= */
+  // -----------------------------------------
+  // PRODUCT IMAGE
+  // -----------------------------------------
 
   const getItemImage = (item) => {
     if (item.image) {
@@ -132,9 +163,9 @@ function OrderDetails() {
     return product.image || "";
   };
 
-  /* =========================================================
-     PRODUCT NAME
-     ========================================================= */
+  // -----------------------------------------
+  // PRODUCT NAME
+  // -----------------------------------------
 
   const getItemName = (item) => {
     if (item.name) {
@@ -146,63 +177,84 @@ function OrderDetails() {
     return product?.name || "Product";
   };
 
-  /* =========================================================
-     PRODUCT PRICE
-     ========================================================= */
+  // -----------------------------------------
+  // PRODUCT PRICE
+  // -----------------------------------------
 
   const getItemPrice = (item) => {
-    return Number(
-      item.price ??
-        item.productPrice ??
-        item.unitPrice ??
-        0
-    );
+    return Number(item.price || 0);
   };
 
-  /* =========================================================
-     QUANTITY
-     ========================================================= */
+  // -----------------------------------------
+  // QUANTITY
+  // -----------------------------------------
 
   const getItemQuantity = (item) => {
-    return Number(
-      item.quantity ??
-        item.qty ??
-        1
-    );
+    return Number(item.quantity || 1);
   };
 
-  /* =========================================================
-     ORDER NOT FOUND
-     ========================================================= */
+  // -----------------------------------------
+  // LOADING
+  // -----------------------------------------
 
-  if (!order) {
+ // -----------------------------------------
+// LOADING
+// -----------------------------------------
+
+if (loading) {
+  return (
+    <div className="orders-page">
+      <div className="orders-container">
+     
+
+        <Loader />
+      </div>
+    </div>
+  );
+}
+  // -----------------------------------------
+  // ERROR / ORDER NOT FOUND
+  // -----------------------------------------
+
+  if (error || !order) {
     return (
       <div className="orders-page order-details-page">
         <div className="orders-container order-details-container">
           <div className="orders-empty">
-            <h2>Order not found</h2>
+            <h2>
+              {error === "Order not found" ||
+              error === "Order details could not be found."
+                ? "Order not found"
+                : "Unable to load order"}
+            </h2>
 
             <p>
-              The order you're looking for could not be found.
+              {error || "The order you're looking for could not be found."}
             </p>
 
-         
+            <button
+              type="button"
+              className="order-details-btn"
+              onClick={() => navigate("/orders")}
+            >
+              Back to My Orders
+            </button>
           </div>
         </div>
       </div>
     );
   }
 
-  /* =========================================================
-     DATA
-     ========================================================= */
+  // -----------------------------------------
+  // ORDER DATA
+  // -----------------------------------------
 
   const address = getAddress();
   const orderItems = getOrderItems();
 
-  /* =========================================================
-     CALCULATE SUBTOTAL
-     ========================================================= */
+  // -----------------------------------------
+  // SUBTOTAL
+  // -----------------------------------------
 
   const calculatedSubtotal = orderItems.reduce(
     (total, item) => {
@@ -215,101 +267,83 @@ function OrderDetails() {
   );
 
   const subtotal = Number(
-    order.subtotal ??
-      order.itemsTotal ??
-      order.productTotal ??
-      calculatedSubtotal
+    order.itemsTotal ?? calculatedSubtotal
   );
 
-  /* =========================================================
-     CHARGES
-     ========================================================= */
+  // -----------------------------------------
+  // DELIVERY CHARGE
+  // -----------------------------------------
 
-  const shippingCharge = Number(
-    order.shippingCharge ??
-      order.shippingCharges ??
-      order.shipping ??
-      0
-  );
+  const deliveryFee = Number(order.deliveryCharge ?? 0);
 
-  const deliveryFee = Number(
-    order.deliveryFee ??
-      order.deliveryCharges ??
-      order.deliveryCharge ??
-      0
-  );
-
-  const codFee = Number(
-    order.codFee ??
-      order.cashOnDeliveryFee ??
-      0
-  );
-
-  /* =========================================================
-     GRAND TOTAL
-     ========================================================= */
+  // -----------------------------------------
+  // GRAND TOTAL
+  // -----------------------------------------
 
   const grandTotal = Number(
-    order.grandTotal ??
-      order.total ??
-      order.totalAmount ??
-      subtotal +
-        shippingCharge +
-        deliveryFee +
-        codFee
+    order.orderTotal ?? subtotal + deliveryFee
   );
+
+  // -----------------------------------------
+  // PAYMENT METHOD
+  // -----------------------------------------
+
+  const paymentMethod =
+    order.paymentMethod === "cod"
+      ? "Cash on Delivery"
+      : order.paymentMethod === "online"
+        ? "Online Payment"
+        : order.paymentMethod || "—";
+
+  // -----------------------------------------
+  // PAYMENT STATUS
+  // -----------------------------------------
+
+  const paymentStatus = order.paymentStatus || "pending";
+
+  // -----------------------------------------
+  // MAIN UI
+  // -----------------------------------------
 
   return (
     <div className="orders-page order-details-page">
-
       <div className="orders-container order-details-container">
 
-        {/* =====================================================
-            HEADING
-            ===================================================== */}
-  <div className="order-details-parent-card">
-        <div className="order-details-heading">
+        <div className="order-details-parent-card">
 
-          <h1>Order Details</h1>
+          {/* =====================================
+              HEADING
+          ===================================== */}
 
-          <div className="order-details-meta">
+          <div className="order-details-heading">
 
-            <span>
-              Order placed{" "}
-              <strong>
-                {formatDate(
-                  order.orderDate ||
-                    order.createdAt ||
-                    order.date
-                )}
-              </strong>
-            </span>
+            <h1>Order Details</h1>
 
-            <span>
-              Order Number{" "}
-              <strong>
-                {order.orderId || order.id || "—"}
-              </strong>
-            </span>
+            <div className="order-details-meta">
+
+              <span>
+                Order placed{" "}
+                <strong>
+                  {formatDate(order.orderDate || order.createdAt)}
+                </strong>
+              </span>
+
+              <span>
+                Order Number{" "}
+                <strong>{order.orderId || "—"}</strong>
+              </span>
+
+            </div>
 
           </div>
-          
-          
-        </div>
 
-     
-
-          {/* ===================================================
-              CHILD CARD 1
+          {/* =====================================
               SHIP TO / PAYMENT / ORDER SUMMARY
-              =================================================== */}
+          ===================================== */}
 
           <div className="order-details-info-card">
 
-
-            {/* =================================================
-                SHIP TO
-                ================================================= */}
+            {/* SHIP TO */}
 
             <div className="order-details-info-section">
 
@@ -318,85 +352,64 @@ function OrderDetails() {
               <div className="order-details-address">
 
                 <strong>
-                  {address.name ||
-                    address.fullName ||
-                    order.customerName ||
-                    "—"}
+                  {address.fullName || "—"}
                 </strong>
 
-                <p>
-                  {address.address ||
-                    address.addressLine1 ||
-                    "—"}
-                </p>
+                {address.house && (
+                  <p>{address.house}</p>
+                )}
 
-                {address.addressLine2 && (
-                  <p>
-                    {address.addressLine2}
-                  </p>
+                {address.area && (
+                  <p>{address.area}</p>
                 )}
 
                 <p>
-                  {address.city
-                    ? `${address.city}, `
-                    : ""}
-
-                  {address.state
-                    ? `${address.state} `
-                    : ""}
-
-                  {address.pincode ||
-                    address.pinCode ||
-                    address.zipCode ||
-                    ""}
+                  {address.city ? `${address.city}, ` : ""}
+                  {address.state ? `${address.state} ` : ""}
+                  {address.pincode || ""}
                 </p>
 
-                {(address.phone ||
-                  address.mobile ||
-                  order.phone) && (
-                  <p>
-                    Phone:{" "}
-                    {address.phone ||
-                      address.mobile ||
-                      order.phone}
-                  </p>
+                {address.mobile && (
+                  <p>Phone: {address.mobile}</p>
+                )}
+
+                {address.label && (
+                  <p>Address Type: {address.label}</p>
                 )}
 
               </div>
 
             </div>
 
-
-            {/* =================================================
-                PAYMENT METHOD
-                ================================================= */}
+            {/* PAYMENT METHOD */}
 
             <div className="order-details-info-section">
 
               <h3>Payment Method</h3>
 
               <p className="order-payment-method">
-                {order.paymentMethod || "—"}
+                {paymentMethod}
+              </p>
+
+              <p>
+                Payment Status:{" "}
+                <strong>
+                  {paymentStatus.charAt(0).toUpperCase() +
+                    paymentStatus.slice(1)}
+                </strong>
               </p>
 
             </div>
 
-
-
-            {/* =================================================
-                ORDER SUMMARY
-                ================================================= */}
+            {/* ORDER SUMMARY */}
 
             <div className="order-details-info-section order-summary-section">
 
               <h3>Order Summary</h3>
 
-
               <div className="order-summary-row">
 
-                <span>
-                  Item(s) Subtotal:
-                </span>
+                <span>Item(s) Subtotal:</span>
 
                 <span>
                   ₹{subtotal.toFixed(2)}
@@ -404,25 +417,17 @@ function OrderDetails() {
 
               </div>
 
-
               <div className="order-summary-row">
 
-                <span>
-                  Shipping charges:
-                </span>
+                <span>Shipping charges:</span>
 
-                <span>
-                  ₹{shippingCharge.toFixed(2)}
-                </span>
+                <span>₹0.00</span>
 
               </div>
 
-
               <div className="order-summary-row">
 
-                <span>
-                  Delivery fee:
-                </span>
+                <span>Delivery fee:</span>
 
                 <span>
                   ₹{deliveryFee.toFixed(2)}
@@ -430,30 +435,11 @@ function OrderDetails() {
 
               </div>
 
-
-              {codFee > 0 && (
-                <div className="order-summary-row">
-
-                  <span>
-                    COD fee:
-                  </span>
-
-                  <span>
-                    ₹{codFee.toFixed(2)}
-                  </span>
-
-                </div>
-              )}
-
-
               <div className="order-summary-divider" />
-
 
               <div className="order-summary-total">
 
-                <strong>
-                  Grand Total:
-                </strong>
+                <strong>Grand Total:</strong>
 
                 <strong>
                   ₹{grandTotal.toFixed(2)}
@@ -465,20 +451,13 @@ function OrderDetails() {
 
           </div>
 
-
-          {/* ===================================================
-              CHILD CARD 2
+          {/* =====================================
               PRODUCTS
-              =================================================== */}
+          ===================================== */}
 
           <div className="order-details-products-card">
 
-            <h1>
-                  Delivered
-            </h1>
-          
-            
-
+            <h1>{order.status || "Ordered"}</h1>
 
             {orderItems.length === 0 ? (
 
@@ -490,41 +469,26 @@ function OrderDetails() {
 
               orderItems.map((item, index) => {
 
-                const itemPrice =
-                  getItemPrice(item);
-
-                const quantity =
-                  getItemQuantity(item);
-
-                const itemTotal =
-                  itemPrice * quantity;
-
-                const image =
-                  getItemImage(item);
-
-                const name =
-                  getItemName(item);
+                const itemPrice = getItemPrice(item);
+                const quantity = getItemQuantity(item);
+                const image = getItemImage(item);
+                const name = getItemName(item);
 
                 const itemKey =
-                  item.id ||
                   item.productId ||
+                  item.id ||
                   `${name}-${index}`;
 
                 return (
 
                   <div
                     className="order-details-product"
-                    key={itemKey}
+                    key={`${itemKey}-${index}`}
                   >
 
+                    {/* PRODUCT IMAGE */}
 
-                    {/* =========================================
-                        CLICKABLE IMAGE
-                        ========================================= */}
-
-                    <div
-                      className="order-details-product-image"
-                    >
+                    <div className="order-details-product-image">
 
                       {image ? (
 
@@ -543,83 +507,62 @@ function OrderDetails() {
 
                     </div>
 
-
-                    {/* =========================================
-                        PRODUCT INFORMATION
-                        ========================================= */}
+                    {/* PRODUCT INFORMATION */}
 
                     <div className="order-details-product-info">
 
-
-                      {/* CLICKABLE PRODUCT NAME */}
-
-                      <div
-                        className="order-details-product-name" >
+                      <div className="order-details-product-name">
                         {name}
                       </div>
 
                       <div className="product-details">
-                      {/* COLOR */}
 
-                      {item.selectedColor && (
+                        {/* COLOR */}
+
+                        {item.selectedColor && (
+                          <p>
+                            <span>Color:</span>{" "}
+                            {item.selectedColor}
+                          </p>
+                        )}
+
+                        {/* SIZE */}
+
+                        {item.selectedSize && (
+                          <p>
+                            <span>Size:</span>{" "}
+                            {item.selectedSize}
+                          </p>
+                        )}
+
+                        {/* QUANTITY */}
+
                         <p>
-                          <span>
-                            Color:
-                          </span>{" "}
-                          {item.selectedColor}
+                          <span>Quantity:</span>{" "}
+                          {quantity}
                         </p>
-                      )}
 
+                      </div>
 
-                      {/* SIZE */}
-
-                      {item.selectedSize && (
-                        <p>
-                          <span>
-                            Size:
-                          </span>{" "}
-                          {item.selectedSize}
-                        </p>
-                      )}
-
-
-                      {/* QUANTITY */}
-
-                      <p>
-                        <span>
-                          Quantity:
-                        </span>{" "}
-                        {quantity}
-                      </p>
-
-                  </div>
-                      
                       {/* PRICE */}
 
                       <div className="order-details-product-price">
                         ₹{itemPrice.toFixed(2)}
                       </div>
-                     
 
-                       <button
-                                className="buy-again-btn"
-                                onClick={() =>
-                                  handleBuyAgain(
-                                    item
-                                  )
-                                }
-                              >
-                                <RefreshCcw
-                                  size={16}
-                                />
-                                Buy it Again
-                              </button>                   
-                              
-                               </div>
+                      {/* BUY AGAIN */}
+
+                      <button
+                        className="buy-again-btn"
+                        onClick={() => handleBuyAgain(item)}
+                      >
+                        <RefreshCcw size={16} />
+                        Buy it Again
+                      </button>
+
+                    </div>
 
                   </div>
-                  
-
 
                 );
               })
@@ -631,9 +574,7 @@ function OrderDetails() {
         </div>
 
       </div>
-
     </div>
-    
   );
 }
 

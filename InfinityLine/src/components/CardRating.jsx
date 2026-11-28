@@ -1,14 +1,12 @@
+
 import StarRating from "./StarRating";
-import { getProductStats } from "../services/reviews";
+import { useProductStats } from "../services/reviews";
 import "./CardRating.css";
 
-// Average rating shown on a product card.
-// Reads the same saved ratings as the home page and product page.
-// Shows nothing until the product has at least one rating.
 function CardRating({ product }) {
-  const stats = getProductStats(product);
+  const stats = useProductStats(product);
 
-  if (stats.reviewCount === 0) return null;
+  if (!stats.reviewCount) return null;
 
   return (
     <div className="card-rating">

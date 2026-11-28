@@ -1,3 +1,4 @@
+
 :root {
     --header-height: 120px;
 
@@ -52,7 +53,17 @@ body {
     z-index: 1000;
 }
 
+main:has(.ship-page),
+main:has(.about-page) {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  min-height: 0 !important;
+}
 
+footer,
+.back-to-top {
+  margin-top: 0 !important;
+}
 /* =========================
    HEADER FIXED ON UP-SCROLL
 ========================= */

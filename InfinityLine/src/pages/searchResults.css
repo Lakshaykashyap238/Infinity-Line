@@ -1,6 +1,7 @@
+
 body {
-  background: white;
-  font-family: inherit;
+    background: white;
+    font-family: Arial, Helvetica, sans-serif !important;
 }
 
 /* =========================================
@@ -8,10 +9,10 @@ body {
 ========================================= */
 
 .search-results-page {
-  width: 100%;
-  padding:0 40px 40px;
-
-  box-sizing: border-box;
+    width: 100%;
+    min-height: 650px;
+    padding: 0 40px 40px;
+    box-sizing: border-box;
 }
 
 /* =========================================
@@ -19,221 +20,121 @@ body {
 ========================================= */
 
 .search-results-heading {
-  width: calc(100% + 80px);
-  margin-left: -40px;
+    width: calc(100% + 80px);
+    margin-left: -40px;
+    height: 42px;
+    padding: 0 40px;
+    box-sizing: border-box;
 
-  height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
 
-  padding: 0 40px;
-
-  box-sizing: border-box;
-
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-
-  border-bottom: 1px solid #d8d8d8;
-
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
-
-  margin-bottom: 22px;
+    border-bottom: 1px solid #d8d8d8;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    margin-bottom: 22px;
 }
 
 .search-results-heading h2 {
-  margin: 0;
-
-  font-size: 14px;
-  line-height: 1;
-  font-weight: 300;
-
-  color: #222;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1;
+    font-weight: 300;
+    color: #222;
 }
 
 .search-results-heading h2 span {
-  color: #f5a623;
-  font-weight: 300;
+    color: #f5a623;
+    font-weight: 300;
 }
 
 /* =========================================
-   PRODUCTS GRID
+   INLINE LOADER
 ========================================= */
 
-.search-products-grid {
-  display: grid;
-
-  grid-template-columns: repeat(5, 1fr);
-
-  padding: 0 5px;
-
-  box-sizing: border-box;
-
-  row-gap: 5px;
-  column-gap: 10px;
+.search-loading-area {
+    width: 100%;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
 }
 
 /* =========================================
-   PRODUCT CARD
+   RESULTS TOOLBAR
 ========================================= */
 
-.search-product-card {
-  width: 100%;
-  height: 100%;
+.search-results-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
 
-  background: #fff;
+.search-results-count {
+    margin: 0;
+    font-size: 14px;
+    color: #444;
+}
 
-  border: 1px solid #f5f5f5;
+.search-results-count span {
+    font-weight: 600;
+}
 
-  border-radius: 4px;
+.search-sort {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #333;
+}
 
-  overflow: hidden;
+.search-sort select {
+    padding: 7px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: #fff;
+    font: inherit;
+    cursor: pointer;
+    outline: none;
+}
 
-  cursor: pointer;
-
-  transition: 0.3s ease;
+.search-sort select:focus {
+    border-color: #d6124f;
 }
 
 /* =========================================
-   PRODUCT IMAGE
+   COMMON PRODUCT GRID
+   6 → 4 → 2 COLUMNS
 ========================================= */
 
-.search-product-image {
-  width: 100%;
-  height: 300px;
-
-  overflow: hidden;
-
-  background: #fff;
-}
-
-.search-product-image img {
-  width: 100%;
-  height: 100%;
-
-  object-fit: contain;
-
-  display: block;
-
-  transition: 0.4s ease;
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    padding: 0 5px;
+    box-sizing: border-box;
+    row-gap: 12px;
+    column-gap: 12px;
+    align-items: stretch;
 }
 
 /* =========================================
-   PRODUCT INFO
+   EMPTY QUERY / ERROR
 ========================================= */
 
-.search-product-info {
-  padding: 18px;
-}
-
-/* =========================================
-   PRODUCT NAME
-========================================= */
-
-.search-product-name {
-  width: 100%;
-
-  min-width: 0;
-
-  box-sizing: border-box;
-
-  padding: 0;
-
-  margin: 0 0 12px;
-
-  color: rgb(6, 6, 197);
-
-  font-size: clamp(12px, 3vw, 14px);
-
-  font-weight: 200;
-
-  line-height: 1.4;
-
-  cursor: pointer;
-
-  display: -webkit-box;
-
-  -webkit-box-orient: vertical;
-
-  -webkit-line-clamp: 2;
-
-  line-clamp: 2;
-
-  overflow: hidden;
-}
-
-.search-product-name:hover {
-  color: rgb(6, 6, 144);
-
-  text-decoration: underline;
-
-  text-decoration-thickness: 1.18px;
-}
-
-/* =========================================
-   RATING
-========================================= */
-
-.search-product-rating {
-  margin-bottom: 8px;
-}
-
-.search-rating-stars {
-  display: flex;
-  align-items: center;
-  gap: 1px;
-}
-
-.search-rating-star {
-  color: #f5a623;
-}
-
-/* =========================================
-   DISCOUNT
-========================================= */
-
-.search-product-discount {
-  display: inline-block;
-
-  padding: 4px 8px;
-
-  background: rgb(213, 8, 70);
-
-  color: #fff;
-
-  border-radius: 3px;
-
-  font-size: 12px;
-
-  font-weight: 400;
-
-  margin-bottom: 8px;
-}
-
-/* =========================================
-   PRICE
-========================================= */
-
-.search-price {
-  display: flex;
-
-  align-items: center;
-
-  gap: 10px;
-
-  margin-bottom: 15px;
-}
-
-.search-price strong {
-  font-size: 20px;
-
-  font-weight: 700;
-
-  color: #111;
-}
-
-.search-price del {
-  color: #999;
-
-  font-size: 14px;
+.search-empty-query {
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 15px;
+    box-sizing: border-box;
+    font-size: 15px;
+    color: #666;
 }
 
 /* =========================================
@@ -241,76 +142,66 @@ body {
 ========================================= */
 
 .search-no-products {
-  text-align: center;
-
-  margin-top: 50px;
-
-  font-size: 16px;
-
-  color: #666;
+    text-align: center;
+    margin-top: 50px;
+    font-size: 16px;
+    color: #666;
 }
 
 /* =========================================
-   TABLET
+   TABLET: 4 COLUMNS
 ========================================= */
 
-@media (max-width: 1000px) {
-  .search-results-page {
-    padding: 30px 25px;
-  }
+@media (max-width: 1024px) {
+    .search-results-page {
+        padding: 30px 25px;
+    }
 
-  .search-products-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
+    .product-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
 }
 
 /* =========================================
-   MOBILE
+   MOBILE: 2 COLUMNS
 ========================================= */
 
 @media (max-width: 700px) {
-  .search-results-page {
-    padding: 30px 15px;
-  }
+    .search-results-page {
+        padding: 20px 12px 30px;
+        min-height: 600px;
+    }
 
-  .search-results-heading h2 {
-    font-size: 22px;
-  }
+    .search-loading-area {
+        min-height: 450px;
+    }
 
-  .search-products-grid {
-    grid-template-columns: repeat(2, 1fr);
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        padding: 0;
+    }
 
-    gap: 12px;
-  }
+    .search-results-toolbar {
+        align-items: flex-start;
+    }
 
-  .search-product-image {
-    height: 220px;
-  }
+    .search-sort {
+        font-size: 12px;
+    }
+}
 
-  .search-product-info {
-    padding: 12px;
-  }
+/* =========================================
+   SMALL PHONES
+========================================= */
 
-  .search-product-name {
-    font-size: 13px;
-  }
+@media (max-width: 360px) {
+    .product-grid {
+        gap: 8px;
+    }
 
-  .search-price strong {
-    font-size: 16px;
-  }
-
-  .search-price del {
-    font-size: 12px;
-  }
-
-  .search-rating-star {
-    width: 15px;
-    height: 15px;
-  }
-
-  .search-product-discount {
-    font-size: 10px;
-
-    padding: 3px 6px;
-  }
+    .search-results-page {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
 }

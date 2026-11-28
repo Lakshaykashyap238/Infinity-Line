@@ -1,27 +1,39 @@
-import { createContext, useContext, useState, useRef, useCallback } from "react";
+
+import {
+  createContext,
+  useContext,
+  useState,
+  useRef,
+  useCallback,
+} from "react";
+
+import {
+  getCurrentUser,
+  getAuthToken,
+  setCurrentUser,
+  clearCurrentUser,
+  onAuthChange,
+} from "../utils/auth";
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem("user"));
+      // Restore a session only when both user and token exist
+      if (!getAuthToken()) return null;
+      return getCurrentUser();
     } catch {
       return null;
     }
   });
 
-  // Which popup is open: null | "signin" | "signup"
   const [authModal, setAuthModal] = useState(null);
-
-  // The action to run after a successful login (e.g. go to checkout)
   const pendingAction = useRef(null);
 
-  // Run `action` now if signed in, otherwise open the sign-in popup
-  // and run it after login succeeds.
   const requireAuth = useCallback(
     (action) => {
-      if (user) {
+      if (user && getAuthToken()) {
         action();
       } else {
         pendingAction.current = action;
@@ -32,29 +44,22 @@ export function AuthProvider({ children }) {
   );
 
   const login = (userData) => {
+    // SigninPopup has already received and saved the JWT token
+    setCurrentUser(userData);
     setUser(userData);
-
-    try {
-      localStorage.setItem("user", JSON.stringify(userData));
-    } catch {
-      // storage unavailable; user stays signed in for this session only
-    }
-
     setAuthModal(null);
 
     const action = pendingAction.current;
     pendingAction.current = null;
+
     if (action) action();
   };
 
   const logout = () => {
+    clearCurrentUser();
     setUser(null);
-
-    try {
-      localStorage.removeItem("user");
-    } catch {
-      // ignore
-    }
+    pendingAction.current = null;
+    setAuthModal(null);
   };
 
   const closeAuth = () => {

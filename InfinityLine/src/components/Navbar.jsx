@@ -16,8 +16,25 @@ import { useNavigate, Link } from "react-router-dom";
 import { products } from "../data/products";
 import { categories } from "../data/categories";
 import { getSearchSuggestions } from "../utils/searchProduct";
-import LoginPopup from "./LoginPopup";
+import UserAuth from "./userAuth";
 import { userCart } from "../context/CartContext";
+import { useAuth } from "../context/AuthContext";
+
+// Links shown in "Shop by Categories" (desktop + tablet only).
+// The routes are taken from the same `categories` list the mobile menu uses,
+// so Men's / Women's open exactly the same pages as on mobile.
+const findCategoryRoute = (prefix, fallback) => {
+  const match = categories.find((item) =>
+    String(item.name).toLowerCase().startsWith(prefix)
+  );
+
+  return match ? match.route : fallback;
+};
+
+const clothingCategories = [
+  { name: "Men's Clothing", route: findCategoryRoute("men", "/men") },
+  { name: "Women's Clothing", route: findCategoryRoute("women", "/women") },
+];
 
 const normalizeSearchText = (value) => {
   return String(value ?? "")
@@ -62,13 +79,10 @@ const getSuggestionParts = (suggestion, query) => {
 
 function Navbar() {
   const navigate = useNavigate();
-
   const [searchQuery, setSearchQuery] = useState("");
   const [searchSuggestions, setSearchSuggestions] = useState([]);
   const [showSearchSuggestions, setShowSearchSuggestions] = useState(false);
   const [selectedSuggestionIndex, setSelectedSuggestionIndex] = useState(-1);
-
-  const [showLogin, setShowLogin] = useState(false);
 
   // Menu state
   const [showMenu, setShowMenu] = useState(false);
@@ -76,6 +90,9 @@ function Navbar() {
   const searchRef = useRef(null);
 
   const { cart } = userCart();
+
+  // Logged-in user + sign-in popup control (from AuthContext)
+  const { user, logout, setAuthModal } = useAuth();
 
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
 
@@ -182,11 +199,37 @@ function Navbar() {
     navigate(path);
   };
 
+  // Your Account / Your Orders: ask the user to sign in first
+  const handleProtectedNavigation = (path) => {
+    setShowMenu(false);
+
+    if (!user) {
+      setAuthModal("signin");
+      return;
+    }
+
+    navigate(path);
+  };
+
+  const handleUserIconClick = () => {
+
+      setAuthModal("signin");
+   
+  };
+
+  // Sign out: remove the user, close the menu, open a fresh sign-in popup
+  const handleSignOut = () => {
+    logout();
+    setShowMenu(false);
+    setAuthModal("signin");
+    navigate("/");
+  };
+
   return (
     <>
       <nav className="navbar">
         {/* LOGO */}
-        <Link to ="/" className="logo" aria-label="Go to home page">
+        <Link to="/" className="logo" aria-label="Go to home page">
           <h2>Infinity Line</h2>
         </Link>
 
@@ -280,7 +323,11 @@ function Navbar() {
         {/* NAV ACTIONS */}
         <div className="nav-actions">
           {/* ACCOUNT (hidden on mobile via CSS) */}
-          <div className="signin" onClick={() => setShowLogin(true)}>
+          <div
+            className="signin"
+            aria-label="sign in"
+            onClick={handleUserIconClick}
+          >
             <UserRound size={24} />
           </div>
 
@@ -315,7 +362,9 @@ function Navbar() {
               <div className="menu-user-heading">
                 <UserRound size={24} />
 
-                <span>Hello, Lakshay</span>
+                <span>
+                  Hello, {user?.name ? user.name.split(" ")[0] : "Guest"}
+                </span>
               </div>
 
               <button
@@ -328,7 +377,23 @@ function Navbar() {
               </button>
             </div>
 
-            {/* SHOP BY CATEGORY (same list as the desktop Categories bar) */}
+            {/* SHOP BY CATEGORIES (desktop + tablet only, via CSS) */}
+            <div className="menu-section desktop-menu-categories">
+              <h3>Shop by Categories</h3>
+
+              {clothingCategories.map((item) => (
+                <button
+                  key={item.route}
+                  type="button"
+                  className="menu-item"
+                  onClick={() => handleMenuNavigation(item.route)}
+                >
+                  <span>{item.name}</span>
+                </button>
+              ))}
+            </div>
+
+            {/* SHOP BY CATEGORY (mobile only, via CSS) */}
             <div className="mobile-menu-categories">
               <h3>Shop by Category</h3>
 
@@ -348,36 +413,27 @@ function Navbar() {
             <div className="menu-section">
               <h3>Account</h3>
 
-              {/* SIGN IN (mobile only, shown via CSS) */}
-              <button
-                type="button"
-                className="menu-item menu-login-item"
-                onClick={() => {
-                  setShowMenu(false);
-                  setShowLogin(true);
-                }}
-              >
-                <UserRound size={20} />
+              {/* SIGN IN (only when logged out; mobile only, shown via CSS) */}
+              {!user && (
+                <button
+                  type="button"
+                  className="menu-item menu-login-item"
+                  onClick={() => {
+                    setShowMenu(false);
+                    setAuthModal("signin");
+                  }}
+                >
+                  <UserRound size={20} />
 
-                <span>Sign In</span>
-              </button>
-
-              {/* YOUR ACCOUNT */}
-              <button
-                type="button"
-                className="menu-item"
-                onClick={() => handleMenuNavigation("/account")}
-              >
-                <User size={20} />
-
-                <span>Your Account</span>
-              </button>
+                  <span>Sign In</span>
+                </button>
+              )}
 
               {/* YOUR ORDERS */}
               <button
                 type="button"
                 className="menu-item"
-                onClick={() => handleMenuNavigation("/orders")}
+                onClick={() => handleProtectedNavigation("/orders")}
               >
                 <Package size={20} />
 
@@ -385,52 +441,26 @@ function Navbar() {
               </button>
             </div>
 
-            {/* HELP & SETTINGS */}
-            <div className="menu-section">
-              <h3>Help & Settings</h3>
+            {/* SIGN OUT (only when logged in) */}
+            {user && (
+              <div className="menu-section menu-signout-section">
+                <button
+                  type="button"
+                  className="menu-item menu-signout"
+                  onClick={handleSignOut}
+                >
+                  <LogOut size={20} />
 
-              <button
-                type="button"
-                className="menu-item"
-                onClick={() => handleMenuNavigation("/customer-service")}
-              >
-                <Headphones size={20} />
-
-                <span>Customer Service</span>
-              </button>
-
-              <button
-                type="button"
-                className="menu-item"
-                onClick={() => handleMenuNavigation("/settings")}
-              >
-                <Settings size={20} />
-
-                <span>Settings</span>
-              </button>
-            </div>
-
-            {/* SIGN OUT */}
-            <div className="menu-section menu-signout-section">
-              <button
-                type="button"
-                className="menu-item menu-signout"
-                onClick={() => {
-                  setShowMenu(false);
-                  setShowLogin(true);
-                }}
-              >
-                <LogOut size={20} />
-
-                <span>Sign Out</span>
-              </button>
-            </div>
+                  <span>Sign Out</span>
+                </button>
+              </div>
+            )}
           </aside>
         </div>
       )}
 
-      {/* LOGIN POPUP */}
-      {showLogin && <LoginPopup onClose={() => setShowLogin(false)} />}
+      {/* SIGN IN / SIGN UP POPUP (controlled by AuthContext) */}
+      <UserAuth />
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import SigninPopup from "./SigninPopup";
 import SignupPopup from "./SignupPopup";
@@ -7,12 +8,27 @@ import SignupPopup from "./SignupPopup";
 function UserAuth() {
   const { authModal, setAuthModal, closeAuth, login } = useAuth();
 
+  // Message shown on the Sign In popup right after signing up
+  const [notice, setNotice] = useState("");
+
+  const handleClose = () => {
+    setNotice("");
+    closeAuth();
+  };
+
   if (authModal === "signin") {
     return (
       <SigninPopup
-        onClose={closeAuth}
-        onSignup={() => setAuthModal("signup")}
-        onSuccess={login}
+        notice={notice}
+        onClose={handleClose}
+        onSignup={() => {
+          setNotice("");
+          setAuthModal("signup");
+        }}
+        onSuccess={(user) => {
+          setNotice("");
+          login(user);
+        }}
       />
     );
   }
@@ -20,9 +36,16 @@ function UserAuth() {
   if (authModal === "signup") {
     return (
       <SignupPopup
-        onClose={closeAuth}
-        onLogin={() => setAuthModal("signin")}
-        onSuccess={login}
+        onClose={handleClose}
+        onLogin={() => {
+          setNotice("");
+          setAuthModal("signin");
+        }}
+        // Account created -> go to Sign In (user logs in manually)
+        onSuccess={() => {
+          setNotice("Account created successfully! Please sign in.");
+          setAuthModal("signin");
+        }}
       />
     );
   }

@@ -12,11 +12,6 @@ function CartToast() {
         return null;
     }
 
-    const handleViewCart = () => {
-        setAddedItem(null);
-        navigate("/cart");
-    };
-
     const handleClose = () => {
         setAddedItem(null);
     };
@@ -68,24 +63,7 @@ function CartToast() {
             </div>
 
 
-            <div className="toast-buttons">
-
-                <button
-                    className="toast-view-cart"
-                    onClick={handleViewCart}
-                >
-                    <ShoppingCart size={16} />
-                    View Cart
-                </button>
-
-                <button
-                    className="toast-continue"
-                    onClick={handleClose}
-                >
-                    Continue Shopping
-                </button>
-
-            </div>
+        
 
         </div>
     );

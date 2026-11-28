@@ -1,4 +1,9 @@
-
+.cart-loading-area {
+  width: 100%;
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+}
 
 .cart-page {
     width: 100%;

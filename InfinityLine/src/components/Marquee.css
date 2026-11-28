@@ -36,8 +36,4 @@
     }
 }
 
-/* Optional: hover par pause */
 
-.marquee:hover .marquee-track {
-    animation-play-state: paused;
-}

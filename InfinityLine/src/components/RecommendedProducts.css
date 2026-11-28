@@ -1,206 +1,420 @@
+
 /* =========================================
-   RECOMMENDED PRODUCTS
-   (full width, above the footer)
+   AMAZON STYLE RECOMMENDED PRODUCTS
 ========================================= */
-.recommended-rating {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin: 2px 0;
+
+.recommended-section {
+  width: 100%;
+  position: relative;
+
+  margin-top: 25px;
+  padding: 24px 20px 28px;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-.recommended-rating-count {
-  font-size: 12px;
-  color: #007185;
-}
-.recommended-section {
-    width: 100%;
-    margin-top: 24px;
-    padding: clamp(20px, 4vw, 40px) clamp(12px, 2vw, 25px);
-    box-sizing: border-box;
-    background: #fff;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.10);
-}
+/* =========================================
+   HEADING
+========================================= */
 
 .recommended-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 17px;
 }
 
 .recommended-title {
-    margin: 0;
-    font-size: clamp(18px, 2.2vw, 24px);
-    font-weight: 400;
-    color: #111;
+  margin: 0;
+
+  color: #111111;
+
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
-/* previous / next buttons are hidden */
+/* =========================================
+   NAVIGATION ARROWS
+========================================= */
+
 .recommended-controls {
-    display: none;
+  position: absolute;
+
+  top: 50%;
+  left: 4px;
+  right: 4px;
+
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  pointer-events: none;
 }
 
 .recommended-controls button {
-    width: 36px;
-    height: 36px;
+  width: 45px;
+  height: 49px;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    border: 1px solid #d5d9d9;
-    border-radius: 50%;
-    background: #fff;
-    color: #111;
-    cursor: pointer;
+  border: 1px solid #a6a6a6;
+  border-radius: 11px;
 
-    transition: background 0.2s ease, border-color 0.2s ease;
+  background: #ffffff;
+  color: #555555;
+
+  cursor: pointer;
+
+  pointer-events: auto;
+
+  transition: background 0.2s ease;
 }
 
 .recommended-controls button:hover {
-    background: #f5f5f5;
-    border-color: #888;
+  background: #f5f5f5;
+}
+
+/* =========================================
+   HORIZONTAL PRODUCT TRACK
+========================================= */
+
+.recommended-track {
+  display: flex;
+  align-items: stretch;
+
+  gap: 22px;
+
+  width: 100%;
+
+  padding: 0 30px 8px;
+
+  box-sizing: border-box;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+
+  -webkit-overflow-scrolling: touch;
+
+  scrollbar-width: none;
+}
+
+.recommended-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* =========================================
+   PRODUCT ITEM WIDTH
+   7 PRODUCTS ON LARGE SCREENS
+========================================= */
+
+.recommended-item {
+  flex: 0 0 calc((100% - 132px) / 7);
+
+  min-width: 0;
+
+  scroll-snap-align: start;
+}
+
+/* =========================================
+   PRODUCT CARD
+========================================= */
+
+.recommended-card {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  background: #ffffff;
+
+  border: none;
+  border-radius: 0;
+
+  box-shadow: none;
+
+  overflow: hidden;
+}
+
+/* =========================================
+   PRODUCT IMAGE
+========================================= */
+
+.recommended-image {
+  width: 100%;
+  height: 230px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: none;
+
+  background: #ffffff;
+
+  overflow: hidden;
+
+  cursor: pointer;
+}
+
+.recommended-image img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: contain;
+  object-position: center;
+
+  transition: transform 0.2s ease;
 }
 
 
 /* =========================================
-   TRACK (horizontal scroll)
+   PRODUCT INFORMATION
 ========================================= */
 
-.recommended-track {
-    display: flex;
-    gap: 12px;
-    overflow-x: auto;
-    padding-bottom: 8px;
-
-    scroll-snap-type: x proximity;
-    -webkit-overflow-scrolling: touch;
-
-    /* hide the scrollbar (still scrollable by swipe / trackpad / drag) */
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-}
-
-.recommended-track::-webkit-scrollbar {
-    display: none;
-}
-
-.recommended-card {
-    flex: 0 0 clamp(150px, 18vw, 220px);
-    min-width: 0;
-
-    display: flex;
-    flex-direction: column;
-
-    padding: 0;
-    overflow: hidden;
-    box-sizing: border-box;
-
-    background: #fff;
-    border: 1px solid #eee;
-    border-radius: 6px;
-
-    text-align: left;
-    font-family: inherit;
-    cursor: pointer;
-
-    scroll-snap-align: start;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.recommended-card:hover {
-    border-color: #bbb;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
-}
-
-.recommended-image {
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-    background: #f5f5f5;
-}
-
-.recommended-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
 .recommended-info {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 5px;
+
+  padding: 3px 0 0;
+
+  min-width: 0;
 }
+
+/* =========================================
+   PRODUCT NAME
+========================================= */
 
 .recommended-name {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    overflow: hidden;
+  width: 100%;
+  min-height: 88px;
 
-    font-size: 13px;
-    line-height: 1.4;
-    color: rgb(6, 6, 197);
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+
+  color: #2166b1;
+
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.2;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+
+  line-clamp: 4;
+
+  overflow: hidden;
 }
 
-.recommended-card:hover .recommended-name {
-    text-decoration: underline;
+.recommended-name:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.2px;
+  color: #174e8c;
+}
+
+/* =========================================
+   PRODUCT RATINGS
+========================================= */
+
+.recommended-rating {
+  width: 100%;
+  min-height: 18px;
+
+  display: flex;
+  align-items: center;
+
+  overflow: hidden;
+}
+
+.recommended-rating .card-rating {
+  margin: 0;
+}
+
+/* =========================================
+   PRICE AND DISCOUNT
+========================================= */
+
+.recommended-price {
+  width: 100%;
+
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+
+  gap: 7px;
 }
 
 .recommended-discount {
-    align-self: flex-start;
-    width: fit-content;
-    padding: 2px 7px;
-    border-radius: 3px;
-    background: rgb(213, 8, 70);
-    color: #fff;
-    font-size: 11px;
+  color: #cc0c39;
+
+  font-size: 18px;
+  font-weight: 200;
+
+  white-space: nowrap;
 }
 
-.recommended-price {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 2px 8px;
+.recommended-current-price {
+  font-size: 18px;
+  color: #111;
+  font-weight: 400;
+  white-space: nowrap;
 }
 
-.recommended-price strong {
+.recommended-current-price sup {
+  font-size: 11px;
+  vertical-align: super;
+  line-height: 0;
+  margin-left: 1px;
+}
+
+/* =========================================
+   MRP
+========================================= */
+
+.recommended-mrp {
+  color: #565959;
+
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight:600;
+}
+
+.recommended-mrp del {
+  color: #777777;
+}
+
+
+/* =========================================
+   RESPONSIVE: LAPTOP
+========================================= */
+
+@media (max-width: 1200px) {
+  .recommended-item {
+    flex-basis: calc((100% - 88px) / 5);
+  }
+
+  .recommended-image {
+    height: 205px;
+  }
+
+  .recommended-name {
     font-size: 15px;
-    color: #111;
+  }
 }
 
-.recommended-price del {
+/* =========================================
+   RESPONSIVE: TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .recommended-item {
+    flex-basis: calc((100% - 66px) / 4);
+  }
+
+  .recommended-image {
+    height: 190px;
+  }
+
+  .recommended-title {
+    font-size: 21px;
+  }
+
+  .recommended-name {
+    font-size: 14px;
+    min-height: 80px;
+  }
+
+  .recommended-current-price {
+    font-size: 18px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE: MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .recommended-section {
+    padding: 18px 8px 22px;
+  }
+
+  .recommended-header {
+    margin-bottom: 13px;
+  }
+
+  .recommended-title {
+    font-size: 19px;
+  }
+
+  .recommended-track {
+    gap: 15px;
+    padding: 0 25px 8px;
+  }
+
+  .recommended-item {
+    flex: 0 0 calc((100% - 15px) / 2);
+  }
+
+  .recommended-image {
+    height: 185px;
+  }
+
+  .recommended-name {
+    font-size: 13px;
+    line-height: 1.2;
+    min-height: 76px;
+  }
+
+  .recommended-discount {
+    font-size: 15px;
+  }
+
+  .recommended-current-price {
+    font-size: 18px;
+  }
+
+  .recommended-mrp {
     font-size: 12px;
-    color: #888;
-}
+  }
 
+  .recommended-controls button {
+    width: 32px;
+    height: 42px;
+    border-radius: 8px;
+  }
 
-/* Phones: swipe instead of arrow buttons */
-
-@media (max-width: 767px) {
-
-    .recommended-controls {
-        display: none;
-    }
-
-    .recommended-track {
-        gap: 10px;
-    }
-
-    .recommended-info {
-        padding: 8px;
-    }
-
-    .recommended-name {
-        font-size: 12px;
-    }
-
-    .recommended-price strong {
-        font-size: 14px;
-    }
+  .recommended-add-btn {
+    min-height: 32px;
+    font-size: 11px;
+  }
 }

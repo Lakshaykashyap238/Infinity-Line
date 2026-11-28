@@ -1,6 +1,6 @@
 body {
     background: white;
-    font-family: Arial, Helvetica, sans-serif;
+  
 }
 
 .product-details-page {
@@ -708,27 +708,27 @@ body {
 }
 
 .details-add-cart {
-    background: #111111;
-    color: #fff;
-    border-color:#020202;
+    background:linear-gradient(to right, #FF8008 0%, #FFC837 51%, #FF8008 100%);
+    color: #111;
+    border-color: #FF8008 0%;
     border-radius: 22px;
 }
 
 .details-add-cart:hover {
-    background: #2b2b2b;
-    border-color: #0a0a0a;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    background:linear-gradient(to right, #ff7f08f1 0%, #ffc637d4 51%, #ff7f08df 100%);;
+    border-color: #FF8008 0%;
+    box-shadow: 0 1px 3px rgb(242, 188, 11);
 }
 
 .buy-now-btn {
-  background: #111111;
-    color: #fff;
-    border-color:#020202;
+  background: linear-gradient(to right, #ffe602 0%, #e2b607 51%, #ffd500 100%);
+    color: #111;
+    border-color:  #e2b607 51%;
     border-radius: 22px;
 }
 
 .buy-now-btn:hover {
-      background: #2b2b2b;
+      background:linear-gradient(to right, #ecd504 0%, #d2a904 51%, #f3cb04 100%);
     border-color: #0a0a0a;
   
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
@@ -983,10 +983,10 @@ body {
         color: #686868;
     }
 
-    .product-details-mob span {
+    .product-details-mob > span {
         font-size: 14px;
         font-weight: 400;
-        color: #313131;
+      color: #2e2d2d;
     }
 
     .details-category {
@@ -1006,7 +1006,7 @@ body {
         justify-content: space-between;
         gap: 10px;
     }
-
+  
     .mob-top-row p {
         margin: 0;
     }

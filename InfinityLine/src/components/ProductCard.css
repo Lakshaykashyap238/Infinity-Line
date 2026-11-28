@@ -1,0 +1,273 @@
+
+/* =========================================
+   PRODUCT CARD
+========================================= */
+
+.product-card {
+  min-width: 0;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+
+  overflow: hidden;
+
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.product-card:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   PRODUCT IMAGE
+========================================= */
+
+.product-card-image {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 4 / 5;
+
+  padding: 12px;
+
+  border: none;
+  background: #f8f8f8;
+
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.product-card-image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  display: block;
+
+  transition: transform 0.25s ease;
+}
+
+.product-card:hover .product-card-image img {
+  transform: scale(1.04);
+}
+
+/* =========================================
+   DISCOUNT
+========================================= */
+
+.product-card-discount {
+  position: absolute;
+
+  top: 10px;
+  left: 10px;
+
+  z-index: 1;
+
+  padding: 5px 8px;
+
+  border-radius: 4px;
+
+  background: rgb(213, 8, 70);
+  color: #ffffff;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* =========================================
+   PRODUCT INFORMATION
+========================================= */
+
+.product-card-info {
+  min-width: 0;
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 8px;
+
+  padding: 12px;
+}
+
+/* =========================================
+   PRODUCT NAME
+========================================= */
+
+.product-card-name {
+  width: 100%;
+  min-height: 40px;
+
+  padding: 0;
+  border: none;
+
+  background: transparent;
+
+  color: #222222;
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+
+  overflow: hidden;
+}
+
+.product-card-name:hover {
+  color: #007185;
+  text-decoration: underline;
+}
+
+/* =========================================
+   PRICING
+========================================= */
+
+.product-card-pricing {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+.product-card-price {
+  color: #111111;
+
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.product-card-old-price {
+  color: #777777;
+
+  font-size: 13px;
+
+  text-decoration: line-through;
+}
+
+/* =========================================
+   ADD TO CART BUTTON
+========================================= */
+
+.product-card-add-btn {
+  width: 100%;
+  min-height: 36px;
+
+  margin-top: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  border: none;
+  border-radius: 20px;
+
+  background: #ffd814;
+  color: #111111;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.product-card-add-btn:hover {
+  background: #f7ca00;
+}
+
+.product-card-add-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .product-card-info {
+    padding: 9px;
+    gap: 7px;
+  }
+
+  .product-card-name {
+    font-size: 13px;
+  }
+
+  .product-card-price {
+    font-size: 17px;
+  }
+
+  .product-card-old-price {
+    font-size: 12px;
+  }
+
+  .product-card-add-btn {
+    min-height: 34px;
+    font-size: 12px;
+  }
+
+  .product-card-discount {
+    font-size: 10px;
+    padding: 4px 6px;
+  }
+}
+
+
+
+
+@media (min-width: 1025px) {
+
+  .category-products,
+  .search-products-grid {
+    align-items: stretch;
+    grid-auto-rows: 1fr;
+  }
+
+  .category-products > *,
+  .search-products-grid > * {
+    display: flex;
+    min-width: 0;
+  }
+
+  .category-products .product-card,
+  .search-products-grid .product-card {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .category-products .product-card-image,
+  .search-products-grid .product-card-image {
+    flex-shrink: 0;
+    aspect-ratio: 4 / 5;
+  }
+
+  .category-products .product-card-info,
+  .search-products-grid .product-card-info {
+    flex: 1;
+  }
+}
+

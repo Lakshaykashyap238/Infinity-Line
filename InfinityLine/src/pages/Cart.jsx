@@ -1,8 +1,17 @@
+
 import { userCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 
-import { Trash2, Minus, Plus, ShoppingBag, ArrowRight } from "lucide-react";
+import {
+  Trash2,
+  Minus,
+  Plus,
+  ShoppingBag,
+  ArrowRight,
+} from "lucide-react";
+
+import Loader from "../components/Loader";
 
 import "./Cart.css";
 
@@ -12,13 +21,14 @@ function Cart() {
 
   const {
     cart,
+    cartLoading,
+    cartLoadError,
+    refreshCart,
     increaseQuantity,
     decreaseQuantity,
     removeFromCart,
-
     selectedItems,
     toggleItemSelection,
-
     selectAllItems,
     clearAllSelections,
   } = userCart();
@@ -35,14 +45,21 @@ function Cart() {
   // TOTAL CART ITEMS
   // =========================
 
-  const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+  const totalItems = cart.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
 
   // =========================
   // SELECTED CART ITEMS
   // =========================
 
   const selectedCartItems = cart.filter((item) => {
-    const itemKey = getItemKey(item.id, item.selectedSize, item.selectedColor);
+    const itemKey = getItemKey(
+      item.id,
+      item.selectedSize,
+      item.selectedColor
+    );
 
     return selectedItems.includes(itemKey);
   });
@@ -53,7 +70,7 @@ function Cart() {
 
   const selectedTotalItems = selectedCartItems.reduce(
     (total, item) => total + item.quantity,
-    0,
+    0
   );
 
   // =========================
@@ -62,7 +79,7 @@ function Cart() {
 
   const subtotal = selectedCartItems.reduce(
     (total, item) => total + item.price * item.quantity,
-    0,
+    0
   );
 
   // =========================
@@ -70,7 +87,11 @@ function Cart() {
   // =========================
 
   const deliveryCharge =
-    selectedCartItems.length === 0 ? 0 : subtotal >= 999 ? 0 : 49;
+    selectedCartItems.length === 0
+      ? 0
+      : subtotal >= 999
+        ? 0
+        : 49;
 
   // =========================
   // FINAL TOTAL
@@ -88,7 +109,7 @@ function Cart() {
       const itemKey = getItemKey(
         item.id,
         item.selectedSize,
-        item.selectedColor,
+        item.selectedColor
       );
 
       return selectedItems.includes(itemKey);
@@ -103,7 +124,7 @@ function Cart() {
   };
 
   // =========================
-  // CHECKOUT (asks the user to sign in first if needed)
+  // CHECKOUT
   // =========================
 
   const handleCheckout = () => {
@@ -116,19 +137,52 @@ function Cart() {
 
   return (
     <section className="cart-page">
+
       {/* =========================
                 PAGE HEADING
-            ========================= */}
+      ========================= */}
 
       <div className="cart-heading">
         <h1>Shopping Cart</h1>
       </div>
 
       {/* =========================
-                EMPTY CART
-            ========================= */}
+                CART LOADING
+      ========================= */}
 
-      {cart.length === 0 ? (
+      {cartLoading ? (
+        <div className="cart-loading-area">
+          <Loader />
+        </div>
+      ) : cartLoadError ? (
+
+        /* =========================
+                  CART LOAD ERROR
+        ========================= */
+
+        <div className="empty-cart">
+          <h2>Unable to Load Your Cart</h2>
+
+          <p>
+            Something went wrong while fetching your cart.
+            Please try again.
+          </p>
+
+          <button
+            className="continue-shopping"
+            onClick={refreshCart}
+          >
+            Try Again
+            <ArrowRight size={18} />
+          </button>
+        </div>
+
+      ) : cart.length === 0 ? (
+
+        /* =========================
+                  EMPTY CART
+        ========================= */
+
         <div className="empty-cart">
           <div className="empty-cart-icon">
             <ShoppingBag size={55} />
@@ -136,58 +190,71 @@ function Cart() {
 
           <h2>Your Cart is Empty</h2>
 
-          <p>Looks like you haven't added anything to your cart yet.</p>
+          <p>
+            Looks like you haven't added anything to your cart yet.
+          </p>
 
-          <button className="continue-shopping" onClick={() => navigate("/")}>
+          <button
+            className="continue-shopping"
+            onClick={() => navigate("/")}
+          >
             Continue Shopping
             <ArrowRight size={18} />
           </button>
         </div>
+
       ) : (
+
         /* =========================
-                   CART LAYOUT
-                ========================= */
+                  CART LAYOUT
+        ========================= */
 
         <div className="cart-layout">
+
           {/* =========================
-                        LEFT - CART ITEMS
-                    ========================= */}
+                LEFT - CART ITEMS
+          ========================= */}
 
           <div className="cart-items-section">
-            {/* =========================
-                            CART ITEMS HEADER
-                        ========================= */}
+
+            {/* CART ITEMS HEADER */}
 
             <div className="cart-items-header">
+
               <div className="cart-header-title">
                 <h2>Your Items</h2>
-
                 <span>{totalItems} items</span>
               </div>
 
               <div className="cart-header-bottom">
+
                 <button
                   className="select-all-btn"
                   onClick={
-                    allItemsSelected ? clearAllSelections : selectAllItems
+                    allItemsSelected
+                      ? clearAllSelections
+                      : selectAllItems
                   }
                 >
-                  {allItemsSelected ? "Deselect all items" : "Select all Items"}
+                  {allItemsSelected
+                    ? "Deselect all items"
+                    : "Select all Items"}
                 </button>
 
-                <span className="cart-header-price">Price</span>
+                <span className="cart-header-price">
+                  Price
+                </span>
+
               </div>
             </div>
 
-            {/* =========================
-                            CART ITEMS
-                        ========================= */}
+            {/* CART ITEMS */}
 
             {cart.map((item) => {
               const itemKey = getItemKey(
                 item.id,
                 item.selectedSize,
-                item.selectedColor,
+                item.selectedColor
               );
 
               const isSelected = selectedItems.includes(itemKey);
@@ -199,9 +266,8 @@ function Cart() {
                   }`}
                   key={itemKey}
                 >
-                  {/* =========================
-                                        CHECKBOX
-                                    ========================= */}
+
+                  {/* CHECKBOX */}
 
                   <div className="cart-checkbox">
                     <input
@@ -211,36 +277,36 @@ function Cart() {
                         toggleItemSelection(
                           item.id,
                           item.selectedSize,
-                          item.selectedColor,
+                          item.selectedColor
                         )
                       }
                       aria-label={`Select ${item.name}`}
                     />
                   </div>
 
-                  {/* =========================
-                                        PRODUCT IMAGE
-                                    ========================= */}
+                  {/* PRODUCT IMAGE */}
 
                   <div
                     className="cart-image"
                     onClick={() =>
                       navigate(
                         `/product/${item.id}?color=${encodeURIComponent(
-                          item.selectedColor,
-                        )}&size=${encodeURIComponent(item.selectedSize)}`,
+                          item.selectedColor
+                        )}&size=${encodeURIComponent(
+                          item.selectedSize
+                        )}`
                       )
                     }
                   >
-                    <img src={item.image} alt={item.name} />
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                    />
                   </div>
 
-                  {/* =========================
-                                        PRODUCT DETAILS
-                                    ========================= */}
+                  {/* PRODUCT DETAILS */}
 
                   <div className="cart-info">
-                    {/* PRODUCT NAME */}
 
                     <h3 onClick={() => openProductDetails(item.id)}>
                       {item.name}
@@ -249,20 +315,25 @@ function Cart() {
                     {/* PRICE */}
 
                     <div className="cart-price-section">
+
                       <span className="cart-price">
                         <span className="rupee-symbol">₹</span>
                         {item.price.toFixed(2)}
                       </span>
 
-                      {item.oldPrice && item.oldPrice > item.price && (
-                        <span className="cart-old-price">
-                          ₹{item.oldPrice.toFixed(2)}
+                      {item.oldPrice &&
+                        item.oldPrice > item.price && (
+                          <span className="cart-old-price">
+                            ₹{item.oldPrice.toFixed(2)}
+                          </span>
+                        )}
+
+                      {item.discount && (
+                        <span className="cart-discount">
+                          {item.discount}
                         </span>
                       )}
 
-                      {item.discount && (
-                        <span className="cart-discount">{item.discount}</span>
-                      )}
                     </div>
 
                     {/* SIZE */}
@@ -283,20 +354,24 @@ function Cart() {
 
                     {/* STOCK */}
 
-                    <p className="stock-text">In Stock</p>
+                    <p className="stock-text">
+                      In Stock
+                    </p>
 
                     {/* QUANTITY + REMOVE */}
 
                     <div className="cart-actions">
+
                       {/* QUANTITY */}
 
                       <div className="quantity-box">
+
                         <button
                           onClick={() =>
                             decreaseQuantity(
                               item.id,
                               item.selectedSize,
-                              item.selectedColor,
+                              item.selectedColor
                             )
                           }
                           aria-label="Decrease quantity"
@@ -311,13 +386,14 @@ function Cart() {
                             increaseQuantity(
                               item.id,
                               item.selectedSize,
-                              item.selectedColor,
+                              item.selectedColor
                             )
                           }
                           aria-label="Increase quantity"
                         >
                           <Plus size={15} />
                         </button>
+
                       </div>
 
                       {/* REMOVE */}
@@ -328,41 +404,46 @@ function Cart() {
                           removeFromCart(
                             item.id,
                             item.selectedSize,
-                            item.selectedColor,
+                            item.selectedColor
                           )
                         }
                       >
                         <Trash2 size={16} />
                         Remove
                       </button>
+
                     </div>
+
                   </div>
 
-                  {/* =========================
-                                        ITEM TOTAL
-                                    ========================= */}
+                  {/* ITEM TOTAL */}
 
                   <div className="item-total">
                     <span className="rupee-symbol">₹</span>
                     {item.price * item.quantity}
                     <span className="rupee-symbol">00</span>
                   </div>
+
                 </div>
               );
             })}
+
           </div>
 
           {/* =========================
-                        RIGHT - ORDER SUMMARY
-                    ========================= */}
+                RIGHT - ORDER SUMMARY
+          ========================= */}
 
           <aside className="order-summary">
+
             <h2>Order Summary</h2>
 
             {/* SELECTED ITEMS */}
 
             <div className="summary-row">
-              <span>Selected Items ({selectedTotalItems})</span>
+              <span>
+                Selected Items ({selectedTotalItems})
+              </span>
 
               <span>₹{subtotal.toFixed(2)}</span>
             </div>
@@ -370,11 +451,13 @@ function Cart() {
             {/* DELIVERY */}
 
             <div className="summary-row">
+
               <span>Delivery Charges</span>
 
               <span
                 className={
-                  deliveryCharge === 0 && selectedCartItems.length > 0
+                  deliveryCharge === 0 &&
+                  selectedCartItems.length > 0
                     ? "free"
                     : ""
                 }
@@ -385,15 +468,17 @@ function Cart() {
                     ? "FREE"
                     : `₹${deliveryCharge}`}
               </span>
+
             </div>
 
             {/* FREE DELIVERY MESSAGE */}
 
-            {selectedCartItems.length > 0 && deliveryCharge > 0 && (
-              <p className="free-delivery-text">
-                Add ₹{999 - subtotal} more for FREE delivery
-              </p>
-            )}
+            {selectedCartItems.length > 0 &&
+              deliveryCharge > 0 && (
+                <p className="free-delivery-text">
+                  Add ₹{999 - subtotal} more for FREE delivery
+                </p>
+              )}
 
             <div className="summary-divider"></div>
 
@@ -401,7 +486,6 @@ function Cart() {
 
             <div className="total-row">
               <span>Order Total</span>
-
               <strong>₹{total.toFixed(2)}</strong>
             </div>
 
@@ -421,10 +505,15 @@ function Cart() {
 
             {/* SECURE CHECKOUT */}
 
-            <div className="secure-checkout">🔒 Secure checkout</div>
+            <div className="secure-checkout">
+              🔒 Secure checkout
+            </div>
+
           </aside>
+
         </div>
       )}
+
     </section>
   );
 }

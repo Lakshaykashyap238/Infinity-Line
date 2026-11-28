@@ -1,276 +1,277 @@
+
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { products } from "../data/products";
-import StarRating from "./StarRating";
-import { getProductStats } from "../services/reviews";
+import { ChevronRight, Clock3 } from "lucide-react";
+
+import { fetchProducts } from "../services/productsApi";
+import CardRating from "./CardRating";
+import Loader from "./Loader";
+
 import "./Products.css";
 
+const cardCategories = [
+    {
+        title: "Trending Now",
+        category: "trending",
+        route: "trending",
+        subtitle: "Styles everyone is loving",
+    },
+    {
+        title: "Best Selling",
+        category: "best-sellings",
+        route: "best-sellings",
+        subtitle: "Our most popular picks",
+    },
+    {
+        title: "Latest Collection",
+        category: "new-arrivals",
+        route: "new-arrivals",
+        subtitle: "Fresh styles, just arrived",
+    },
+    {
+        title: "Women",
+        category: "Ladies-collection",
+        route: "Ladies",
+        subtitle: "Explore women's fashion",
+    },
+    {
+        title: "Men",
+        category: "Gents",
+        route: "Gents",
+        subtitle: "Discover men's essentials",
+    },
+];
 
-// Shows the average rating on a product card
-// (nothing is shown until the product has at least one rating)
-function CardRating({ product }) {
-    const stats = getProductStats(product);
+const productMatchesCategory = (productCategory, targetCategory) => {
+    if (!productCategory) return false;
 
-    if (stats.reviewCount === 0) return null;
+    const categories = Array.isArray(productCategory)
+        ? productCategory
+        : [productCategory];
 
-    return (
-        <div className="product-card-rating">
-
-            <StarRating value={stats.rating} size={14} />
-
-            <span className="product-card-rating-count">
-                {stats.reviewCount.toLocaleString("en-IN")}
-            </span>
-
-        </div>
+    return categories.some(
+        (category) =>
+            String(category).toLowerCase() ===
+            String(targetCategory).toLowerCase()
     );
-}
-
+};
 
 function Products() {
     const navigate = useNavigate();
 
+    const [products, setProducts] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(false);
 
-    const cardCategories = [
-        {
-            title: "Trending Now",
-            category: "trending",
-            route: "trending"
-        },
-        {
-            title: "Best Selling",
-            category: "best-sellings",
-            route: "best-sellings"
-        },
-        {
-            title: "Latest Collection",
-            category: "new-arrivals",
-            route: "new-arrivals"
-        },
-        {
-            title: "Women",
-            category: "Ladies-collection",
-            route: "Ladies"
-        },
-        {
-            title: "Men",
-            category: "Gents",
-            route: "Gents"
-        },
+    useEffect(() => {
+        let isMounted = true;
 
-    ];
-function CardRating({ product }) {
-    const stats = getProductStats(product);
+        const loadProducts = async () => {
+            try {
+                setLoading(true);
+                setError(false);
 
-    if (stats.reviewCount === 0) return null;
+                const data = await fetchProducts();
 
-    return (
-        <div className="product-card-rating">
+                if (isMounted) {
+                    setProducts(Array.isArray(data) ? data : []);
+                }
+            } catch (err) {
+                console.error("Products loading error:", err);
 
-            <span className="product-card-rating-value">
-                {stats.rating.toFixed(1)}
-            </span>
+                if (isMounted) {
+                    setError(true);
+                }
+            } finally {
+                if (isMounted) {
+                    setLoading(false);
+                }
+            }
+        };
 
-            <StarRating value={stats.rating} size={18} />
+        loadProducts();
 
-            <span className="product-card-rating-count">
-                ({stats.reviewCount.toLocaleString("en-IN")})
-            </span>
-
-        </div>
-    );
-}
-
-    const productMatchesCategory = (product, selectedCategory) => {
-
-        if (!product.category) {
-            return false;
-        }
-
-        // Agar category array hai
-        if (Array.isArray(product.category)) {
-            return product.category.some(
-                (category) =>
-                    category.toLowerCase() ===
-                    selectedCategory.toLowerCase()
-            );
-        }
-
-
-        return (
-            product.category.toLowerCase() ===
-            selectedCategory.toLowerCase()
-        );
-    };
-
-
+        return () => {
+            isMounted = false;
+        };
+    }, []);
 
     const openProduct = (id) => {
         navigate(`/product/${id}`);
     };
 
-
     const openCategory = (route) => {
         navigate(`/category/${route}`);
     };
 
+    const getDiscountLabel = (discount) => {
+        if (discount === undefined || discount === null || discount === "") {
+            return null;
+        }
+
+        const value = String(discount);
+
+        return value.includes("%") ? value : `${value}% OFF`;
+    };
 
     return (
         <section className="products-section">
 
-
             <div className="products-heading">
-
-                <h2>Featured Products</h2>
-
-                <span>
-                    Discover our latest styles and exclusive deals
-                </span>
-
+                <span className="products-eyebrow">CURATED FOR YOU</span>
+                <h2>Explore Our Collections</h2>
+                <p>Discover styles made for every moment.</p>
             </div>
 
-
-
-            <div className="products-container">
-
-                {cardCategories.map((card, cardIndex) => {
-
-
-                    const categoryProducts = products.filter(
-                        (product) =>
-                            productMatchesCategory(
-                                product,
-                                card.category
+            {loading ? (
+                <div
+                    className="products-loading products-loading-reserved"
+                    aria-label="Loading products"
+                    role="status"
+                >
+                    <Loader />
+                </div>
+            ) : error ? (
+                <div className="products-message">
+                    Unable to load products. Please try again later.
+                </div>
+            ) : (
+                <div className="products-container">
+                    {cardCategories.map((categoryItem) => {
+                        const categoryProducts = products
+                            .filter((product) =>
+                                productMatchesCategory(
+                                    product.category,
+                                    categoryItem.category
+                                )
                             )
-                    );
+                            .slice(0, 2);
 
-
-
-                    const displayProducts = categoryProducts.slice(0, 2);
-
-
-                    return (
-
-                        <div
-                            className="product-outer-card"
-                            key={card.category}
-                        >
-
-
-                            <div className="outer-card-heading">
-
-                                <h3>
-                                    {card.title}
-                                </h3>
-
-
-                                <span
-                                    className="view-all"
-                                    onClick={() =>
-                                        openCategory(card.route)
-                                    }
-                                >
-                                    View all
-                                </span>
-
-                            </div>
-
-
-                            <div className="inner-products-grid">
-
-                                {displayProducts.map((product) => (
-
-                                    <div
-                                        className="inner-product-card"
-                                        key={`${card.category}-${product.id}`}
-                                        onClick={() =>
-                                            openProduct(product.id)
-                                        }
-                                    >
-
-                                        {/* PRODUCT IMAGE */}
-                                        <div className="product-image">
-
-                                            <img
-                                                src={product.image}
-                                                alt={product.name}
-                                            />
-
-                                        </div>
-
-
-                                        {/* PRODUCT INFORMATION */}
-                                        <div className="product-info">
-
-                                            {/* PRODUCT NAME */}
-                                            <div className="product-name-heading">
-                                                {product.name}
-                                            </div>
-
-
-                                            {/* RATING (average of all user ratings) */}
-                                            
-                                            <CardRating product={product} />
-
-
-                                            {/* DISCOUNT */}
-                                            {product.discount && (
-                                                <div className="product-discount">
-                                                    {product.discount}
-                                                </div>
-                                            )}
-
-
-                                            {/* PRICE */}
-                                            <div className="price">
-
-                                                <strong>
-                                                    ₹{product.price}.00
-                                                </strong>
-
-                                                {product.oldPrice && (
-                                                    <del>
-                                                        ₹{product.oldPrice}.00
-                                                    </del>
-                                                )}
-
-                                            </div>
-
-
-                                            {/* LIMITED DEAL */}
-                                            <div className="limited-deal">
-
-                                                <span>
-                                                    Limited time deal
-                                                </span>
-
-                                            </div>
-
-                                        </div>
-
+                        return (
+                            <article
+                                className="product-outer-card"
+                                key={categoryItem.category}
+                            >
+                                <div className="outer-card-heading">
+                                    <div className="outer-heading-content">
+                                        <h3>{categoryItem.title}</h3>
+                                        <p>{categoryItem.subtitle}</p>
                                     </div>
 
-                                ))}
+                                    <button
+                                        type="button"
+                                        className="view-all-button"
+                                        onClick={() =>
+                                            openCategory(categoryItem.route)
+                                        }
+                                    >
+                                        View all
+                                        <ChevronRight size={15} />
+                                    </button>
+                                </div>
 
+                                {categoryProducts.length > 0 ? (
+                                    <div className="inner-products-grid">
+                                        {categoryProducts.map((product) => (
+                                            <article
+                                                className="inner-product-card"
+                                                key={product.id}
+                                            >
+                                                <div
+                                                    className="product-image"
+                                                    onClick={() =>
+                                                        openProduct(product.id)
+                                                    }
+                                                    role="button"
+                                                    tabIndex={0}
+                                                    onKeyDown={(event) => {
+                                                        if (
+                                                            event.key === "Enter" ||
+                                                            event.key === " "
+                                                        ) {
+                                                            event.preventDefault();
+                                                            openProduct(product.id);
+                                                        }
+                                                    }}
+                                                    aria-label={`View ${product.name}`}
+                                                >
+                                                    <img
+                                                        src={product.image}
+                                                        alt={product.name}
+                                                        loading="lazy"
+                                                    />
+                                                </div>
 
-                                {/* AGAR CATEGORY MEIN PRODUCT NA HO */}
-                                {displayProducts.length === 0 && (
+                                                <div className="product-info">
+                                                    {product.discount !== undefined &&
+                                                        product.discount !== null &&
+                                                        product.discount !== "" && (
+                                                            <span className="product-discount">
+                                                                {getDiscountLabel(
+                                                                    product.discount
+                                                                )}
+                                                            </span>
+                                                        )}
 
+                                                    <h4
+                                                        className="product-name-heading"
+                                                        onClick={() =>
+                                                            openProduct(product.id)
+                                                        }
+                                                        role="button"
+                                                        tabIndex={0}
+                                                        onKeyDown={(event) => {
+                                                            if (
+                                                                event.key === "Enter" ||
+                                                                event.key === " "
+                                                            ) {
+                                                                event.preventDefault();
+                                                                openProduct(product.id);
+                                                            }
+                                                        }}
+                                                    >
+                                                        {product.name}
+                                                    </h4>
+
+                                                    <div className="product-rating">
+                                                        <CardRating product={product} />
+                                                    </div>
+
+                                                    <div className="price">
+                                                        <strong>
+                                                            ₹{product.price}
+                                                        </strong>
+
+                                                        {product.oldPrice && (
+                                                            <del>
+                                                                ₹{product.oldPrice}
+                                                            </del>
+                                                        )}
+                                                    </div>
+
+                                                    <div className="limited-deal">
+                                                        <Clock3
+                                                            size={12}
+                                                            className="deal-icon"
+                                                        />
+                                                        <span>
+                                                            Limited time deal
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        ))}
+                                    </div>
+                                ) : (
                                     <div className="no-products">
                                         No products available
                                     </div>
-
                                 )}
-
-                            </div>
-
-                        </div>
-
-                    );
-
-                })}
-
-            </div>
-
+                            </article>
+                        );
+                    })}
+                </div>
+            )}
         </section>
     );
 }

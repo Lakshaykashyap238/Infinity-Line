@@ -1,0 +1,209 @@
+/* Amazon-style theme.
+   Amazon Ember is proprietary, so we use the same fallback stack Amazon uses (Arial / Helvetica). */
+
+.ship-page {
+  --ink: #0f1111;
+  --ink-soft: #565959;
+  --navy: #131921;
+  --navy-2: #232f3e;
+  --orange: #ff9900;
+  --yellow: #ffd814;
+  --yellow-hover: #f7ca00;
+  --link: #007185;
+  --link-hover: #c7511f;
+  --bg-soft: #eaeded;
+  --line: #d5d9d9;
+  font-family: "Amazon Ember", Arial, "Helvetica Neue", Helvetica, sans-serif;
+  color: var(--ink);
+  line-height: 1.5;
+  background: #fff;
+}
+.ship-page * { box-sizing: border-box; }
+.ship-page p { margin: 0; }
+.ship-page h1,
+.ship-page h2,
+.ship-page h3 {
+  font-family: "Amazon Ember", Arial, "Helvetica Neue", Helvetica, sans-serif;
+  line-height: 1.25;
+  letter-spacing: 0;
+  font-weight: 700;
+}
+
+.ship-container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.ship-narrow { max-width: 780px; }
+
+/* Hero */
+.ship-hero {
+  background:
+    radial-gradient(520px 300px at 88% 0%, rgba(255, 153, 0, 0.22), transparent 70%),
+    linear-gradient(180deg, var(--navy-2) 0%, var(--navy) 100%);
+  color: #fff;
+  padding: 64px 0 60px;
+}
+.ship-eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 12px;
+}
+.ship-hero h1 {
+  font-size: clamp(2rem, 4.6vw, 3.2rem);
+  max-width: 760px;
+  margin: 0 0 14px;
+}
+.ship-hero h1 em { font-style: normal; color: var(--orange); }
+.ship-hero p { max-width: 540px; font-size: 1.05rem; color: #d5d9d9; }
+
+/* Highlights: sit in their own grey strip BELOW the hero, no overlap */
+.ship-strip {
+  background: var(--bg-soft);
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ship-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.ship-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 22px 20px;
+  height: 100%;
+}
+.ship-icon {
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  background: #fff4e0;
+  border-radius: 50%;
+  margin: 0;
+}
+.ship-card h3 { font-size: 1.1rem; margin: 2px 0 4px; }
+.ship-card p { color: var(--ink-soft); font-size: 0.93rem; }
+
+/* Sections */
+.ship-section { padding: 56px 0; }
+.ship-soft { background: var(--bg-soft); }
+.ship-section h2 {
+  font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+  margin: 0 0 22px;
+}
+
+/* Charges table */
+.ship-table {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  max-width: 640px;
+  background: #fff;
+}
+.ship-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 22px;
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+}
+.ship-row:first-child { border-top: none; }
+.ship-row-head {
+  background: #f0f2f2;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.ship-free { color: #007600; }
+.ship-note { margin-top: 14px; color: var(--ink-soft); font-size: 0.93rem; }
+
+/* Steps: equal-height cards, no overlap */
+.ship-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.ship-step {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--orange);
+  border-radius: 8px;
+  padding: 20px;
+  height: 100%;
+}
+.ship-step-no {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--orange);
+}
+.ship-step h3 { font-size: 1.05rem; margin: 6px 0 8px; }
+.ship-step p { color: var(--ink-soft); font-size: 0.93rem; }
+
+/* FAQ */
+.ship-faq { border-top: 1px solid var(--line); padding: 16px 0; }
+.ship-faq:last-child { border-bottom: 1px solid var(--line); }
+.ship-faq summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.ship-faq summary:hover { color: var(--link-hover); }
+.ship-faq summary::-webkit-details-marker { display: none; }
+.ship-faq summary::after { content: "+"; font-size: 1.4rem; color: #00000098; line-height: 1; }
+.ship-faq[open] summary::after { content: "–"; }
+.ship-faq p { margin-top: 10px; color: var(--ink-soft); }
+
+/* CTA */
+.ship-cta {
+  background: var(--navy);
+  color: #fff;
+  text-align: center;
+  padding: 64px 0;
+  border-top: 3px solid var(--orange);
+}
+.ship-cta h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin: 0 0 10px; }
+.ship-cta p { color: #d5d9d9; margin-bottom: 24px; }
+.ship-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.ship-btn {
+  display: inline-block;
+  padding: 11px 26px;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.ship-btn-light { background: var(--yellow); color: var(--ink); border: 1px solid #fcd200; }
+.ship-btn-light:hover { background: var(--yellow-hover); border-color: #f2c200; }
+.ship-btn-ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.ship-btn-ghost:hover { background: #f7fafa; border-color: #a2a6ac; }
+
+@media (max-width: 900px) {
+  .ship-highlights { grid-template-columns: 1fr; }
+  .ship-steps { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .ship-hero { padding: 52px 0 48px; }
+  .ship-strip { padding: 24px 0; }
+  .ship-section { padding: 44px 0; }
+  .ship-steps { grid-template-columns: 1fr; }
+  .ship-row { padding: 14px 16px; }
+}

@@ -1,0 +1,60 @@
+/* =========================================
+   GLOBAL TYPOGRAPHY (matches your Orders pages)
+   Import this ONCE, at the very top of your app entry file.
+========================================= */
+
+:root {
+  --font-main: "Amazon Ember", Arial, "Helvetica Neue", Helvetica, sans-serif;
+
+  /* font sizes taken from your Orders / Order Details CSS */
+  --text-xs: 11px;   /* small labels            */
+  --text-sm: 13px;   /* meta text, small buttons */
+  --text-base: 14px; /* normal body text         */
+  --text-md: 17px;   /* product names, prices    */
+  --text-lg: 21px;   /* section headings         */
+  --text-xl: 28px;   /* page titles              */
+
+  --color-text: #0f1111;
+  --color-text-soft: #555;
+  --color-link: #2162a1;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Buttons, inputs and dropdowns do NOT inherit the font by default. This fixes that. */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Headings */
+h1 { font-size: var(--text-xl); font-weight: 400; letter-spacing: -0.5px; line-height: 1.25; }
+h2 { font-size: var(--text-lg); font-weight: 600; line-height: 1.3; }
+h3 { font-size: 16px;           font-weight: 700; line-height: 1.3; }
+h4 { font-size: var(--text-base); font-weight: 600; }
+
+p { font-size: var(--text-base); }
+
+a { color: var(--color-link); }
+a:hover { text-decoration: underline; }
+
+/* Mobile: slightly smaller titles, same as your Orders page */
+@media (max-width: 767px) {
+  h1 { font-size: 24px; }
+  h2 { font-size: 19px; }
+}

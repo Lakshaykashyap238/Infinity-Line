@@ -1,3 +1,5 @@
+
+import "./global.css";
 import {
   BrowserRouter,
   Routes,
@@ -5,6 +7,7 @@ import {
   useLocation,
   useNavigate,
 } from "react-router-dom";
+
 import {
   LayoutDashboard,
   ShoppingBag,
@@ -20,14 +23,14 @@ import { AuthProvider } from "./context/AuthContext";
 
 import CartToast from "./components/CartToast";
 import ScrollToTop from "./components/ScrollToTop";
-import UserAuth from "./components/userAuth";
-
 import Navbar from "./components/Navbar";
 import Orders from "./components/orders";
 import OrderDetails from "./components/OrderDetails";
 import Categories from "./components/Categories";
 import Footer from "./components/Footer";
-
+import ContactUs from "./components/contactus";
+import AboutUs from "./components/aboutUs";
+import ShippingDelivery from "./components/ShippingDelivery";
 import Slider from "./components/Slider";
 import Marquee from "./components/Marquee";
 import Products from "./components/Products";
@@ -40,14 +43,20 @@ import Checkout from "./pages/checkout";
 
 import CheckoutHeader from "./components/checkoutheader";
 import CheckoutFooter from "./components/checkoutfooter";
+import OrderTracker from "./components/OrderTracker";
 import AdminDashboard from "./components/admin/adminDashboard";
+import AdminOrders from "./components/admin/AdminOrders";
+import ForgotPassword from "./pages/forgotPassword";
+
+import PrivacyPolicy from "./components/PrivacyPolicy";
+import TermsConditions from "./components/TermsConditions";
+
+import { useAuth } from "./context/AuthContext";
 
 import "./App.css";
-import AdminOrders from "./components/admin/AdminOrders";
 
 function AdminBottomNav() {
   const location = useLocation();
-
   const navigate = useNavigate();
 
   const isActive = (path) => {
@@ -105,20 +114,28 @@ function AdminBottomNav() {
 
 function AppContent() {
   const location = useLocation();
+  const navigate = useNavigate();
+
+  const { setAuthModal } = useAuth();
+
+  const returnTo = location.state?.from || "/";
+
+  const handleBackToLogin = () => {
+    navigate(returnTo, { replace: true });
+    setAuthModal("signin");
+  };
 
   const [headerFixed, setHeaderFixed] = useState(false);
 
   const lastScrollY = useRef(0);
 
   const isCheckoutPage = location.pathname === "/checkout";
-
   const isAdminPage = location.pathname.startsWith("/admin");
 
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
 
-    
       if (currentScrollY <= 0) {
         setHeaderFixed(false);
         lastScrollY.current = currentScrollY;
@@ -127,10 +144,7 @@ function AppContent() {
 
       if (currentScrollY > lastScrollY.current) {
         setHeaderFixed(false);
-      }
-
-      // UP → header immediately top par fixed ho
-      else if (currentScrollY < lastScrollY.current) {
+      } else if (currentScrollY < lastScrollY.current) {
         setHeaderFixed(true);
       }
 
@@ -152,11 +166,12 @@ function AppContent() {
 
       <CartToast />
 
-    
       {!isCheckoutPage && !isAdminPage && (
         <div className="header-space">
           <header
-            className={`header-wrapper ${headerFixed ? "header-fixed" : ""}`}
+            className={`header-wrapper ${
+              headerFixed ? "header-fixed" : ""
+            }`}
           >
             <Navbar />
             <Categories />
@@ -164,7 +179,6 @@ function AppContent() {
         </div>
       )}
 
-      {/* Checkout Header */}
       {isCheckoutPage && <CheckoutHeader />}
 
       <main>
@@ -180,19 +194,47 @@ function AppContent() {
             }
           />
 
+          <Route
+            path="/forgot-password"
+            element={
+              <ForgotPassword onBackToLogin={handleBackToLogin} />
+            }
+          />
+
           <Route path="/orders" element={<Orders />} />
 
-          <Route path="/category/:category" element={<CategoryPage />} />
+          <Route path="/OrderTracker" element={<OrderTracker />} />
 
-          <Route path="/order/:orderId" element={<OrderDetails />} />
+          <Route
+            path="/category/:category"
+            element={<CategoryPage />}
+          />
 
-          <Route path="/product/:id" element={<ProductDetails />} />
+          <Route
+            path="/order/:orderId"
+            element={<OrderDetails />}
+          />
+
+          <Route
+            path="/product/:id"
+            element={<ProductDetails />}
+          />
 
           <Route path="/cart" element={<Cart />} />
 
           <Route path="/checkout" element={<Checkout />} />
 
           <Route path="/search" element={<SearchResults />} />
+
+          <Route path="/contact" element={<ContactUs />} />
+
+          <Route path="/about" element={<AboutUs />} />
+
+          <Route path="/shipping" element={<ShippingDelivery />} />
+
+          <Route path="/privacy" element={<PrivacyPolicy />} />
+
+          <Route path="/terms" element={<TermsConditions />} />
 
           <Route path="/admin" element={<AdminDashboard />} />
 
@@ -202,8 +244,8 @@ function AppContent() {
 
       {isAdminPage && <AdminBottomNav />}
 
-      {/* Normal Website Footer */}
       {!isCheckoutPage && !isAdminPage && <Footer />}
+
       {isCheckoutPage && <CheckoutFooter />}
     </>
   );
@@ -215,7 +257,6 @@ function App() {
       <CartProvider>
         <BrowserRouter>
           <AppContent />
-          <UserAuth />
         </BrowserRouter>
       </CartProvider>
     </AuthProvider>

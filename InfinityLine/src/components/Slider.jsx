@@ -56,8 +56,7 @@ function Slider() {
   return (
     <section
       className="slider"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
+  
     >
       {/* Slides */}
       <div

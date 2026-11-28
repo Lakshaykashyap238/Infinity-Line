@@ -1,6 +1,4 @@
-/* =========================
-   BACK TO TOP
-========================= */
+
 
 .back-to-top {
     display: block;
@@ -24,12 +22,6 @@
 }
 
 
-/* =========================
-   MAIN FOOTER
-   Same padding on the left and right.
-   Columns are sized to their content and grouped in the centre,
-   so the space on the left and right is always equal.
-========================= */
 
 .footer-main {
     width: 100%;
@@ -45,18 +37,16 @@
 }
 
 
-/* =========================
-   FOOTER COLUMNS
-========================= */
 
 .footer-column {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;   /* links start at the left of the column */
+    align-items: flex-start;  
 }
 
 .footer-column h3 {
-    align-self: center;        /* heading centred over its links */
+    display: flex;
+    align-items: flex-start;        
     margin: 0 0 18px;
 
     color: white;
@@ -89,6 +79,7 @@
 .footer-column li {
     list-style: none;
     width: fit-content;
+    line-height: 1.5;
 }
 
 
@@ -154,8 +145,8 @@
     }
  
     .footer-main {
-        grid-template-columns: 1fr 1fr;
-        justify-items: center;     /* keeps each column centred in its half */
+        grid-template-columns:repeat(2,1fr);
+        justify-items: center;    
         gap: 35px 16px;
         padding: 35px 20px;
     }
@@ -183,9 +174,8 @@
     }
 }
 
-/* =========================
-   SMALL PHONES  (up to 380px) → 1 column, centred block
-========================= */
+
+
 
 @media (max-width: 380px) {
 
