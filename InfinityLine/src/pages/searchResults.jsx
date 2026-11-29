@@ -7,7 +7,7 @@ import { fetchProducts } from "../services/productsApi";
 import Loader from "../components/Loader";
 import { searchProducts } from "../utils/searchProduct";
 import ProductCard from "../components/ProductCard";
-import NotFoundDog from "../components/notfounddog";
+import NotFoundDog from "../components/NotFoundDog";
 
 import "./searchResults.css";
 import "./searchNotFound.css";
