@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import "./contactus.css";
 
-// Replace with your WhatsApp number: country code + number, digits only (no + or spaces)
-const WHATSAPP_NUMBER = "919999999999";
+
+const WHATSAPP_NUMBER = "9805302928";
 const WHATSAPP_DEFAULT_TEXT = "Hello! I would like to know more about your services.";
 
 const initialForm = { name: "", email: "", mobile: "", message: "" };
@@ -12,7 +12,7 @@ const isFakeNumber = (num) => {
   // all same digit: 9999999999, 8888888888
   if (/^(\d)\1{9}$/.test(num)) return true;
 
-  // sequential: 1234567890, 9876543210
+
   if ("01234567890123456789".includes(num)) return true;
   if ("98765432109876543210".includes(num)) return true;
 

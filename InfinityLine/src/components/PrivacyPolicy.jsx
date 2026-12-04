@@ -5,7 +5,7 @@ import LegalLayout from "./LegalLayout";
 const CONTACT = {
   brand: "Infinity Line",
   email: "support@yourdomain.com", // TODO: your real email
-  phone: "+91 7876846613", // TODO: confirm your support number
+  phone: "+91  98053 02928", // TODO: confirm your support number
   address: "Your business address, City, State, PIN, India", // TODO
 };
 const UPDATED = "October 23, 2026";

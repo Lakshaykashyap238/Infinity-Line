@@ -7,6 +7,37 @@
   box-sizing: border-box;
 }
 
+/* =====================================
+   ORDERS HEADER BACK BUTTON
+===================================== */
+
+.admin-orders-heading-left {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.admin-orders-back-button {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 7px;
+  background: #f3b823;
+  color: #0a0a0a;
+
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.admin-orders-back-button:hover {
+    background: #f0b217;
+  border-color: #e9e9e9;
+}
 /* =========================================
    HEADER
 ========================================= */
@@ -135,8 +166,8 @@
 }
 
 .admin-orders-filter-menu button.active {
-  background: #fff3e8;
-  color: #e87500;
+  background: #f4bf3a;
+  color: #080808;
   font-weight: 600;
 }
 
@@ -245,38 +276,63 @@
    STATUS BADGES
 ========================================= */
 
+/* =========================================
+   PREMIUM ORDER STATUS BADGES
+========================================= */
+
 .admin-order-status-badge {
-  min-height: 27px;
+  min-height: 30px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  padding: 0 9px;
-  border-radius: 5px;
+  gap: 7px;
+  padding: 0 11px;
+
+  border: 1px solid transparent;
+  border-radius: 6px;
+
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   white-space: nowrap;
+
+  transition: all 0.2s ease;
 }
 
-/* Processing */
-
-.admin-order-status-badge.processing {
-  background: #fff7e6;
-  color: #b77900;
+.admin-order-status-badge svg {
+  flex-shrink: 0;
 }
 
-/* Not Yet Shipped */
+/* Ordered */
 
-.admin-order-status-badge.not-yet-shipped {
-  background: #fff7e6;
-  color: #b77900;
+.admin-order-status-badge.ordered {
+  background: #fff8e8;
+  color: #a66b00;
+  border-color: #f8e4b3;
+}
+
+/* Confirmed */
+
+.admin-order-status-badge.confirmed {
+  background: #eef5ff;
+  color: #2563a9;
+  border-color: #d5e6ff;
 }
 
 /* Shipped */
 
 .admin-order-status-badge.shipped {
-  background: #eef5ff;
+  background: #eff6ff;
   color: #2563eb;
+  border-color: #dbeafe;
+}
+
+/* Out for Delivery */
+
+.admin-order-status-badge.out-for-delivery {
+  background: #f5f0ff;
+  color: #7544bd;
+  border-color: #e7dcff;
 }
 
 /* Delivered */
@@ -284,6 +340,7 @@
 .admin-order-status-badge.delivered {
   background: #ecfdf3;
   color: #16803c;
+  border-color: #c9f0d7;
 }
 
 /* Cancelled */
@@ -291,13 +348,103 @@
 .admin-order-status-badge.cancelled {
   background: #fff1f2;
   color: #dc2626;
+  border-color: #fecdd3;
 }
 
-/* Pending */
+/* =========================================
+   PREMIUM STATUS DROPDOWN
+========================================= */
 
-.admin-order-status-badge.pending {
-  background: #fff7e6;
-  color: #b77900;
+.admin-order-status-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  width: 145px;
+  height: 37px;
+
+  padding: 0 34px 0 12px;
+
+  border: 1px solid #dfe3e8;
+  border-radius: 6px;
+
+  background-color: #ffffff;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+
+  color: #374151;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+  outline: none;
+
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+/* Hover */
+
+.admin-order-status-select:hover:not(:disabled) {
+  border-color: #d6a21b;
+  background-color: #fffdf7;
+}
+
+/* Focus */
+
+.admin-order-status-select:focus {
+  border-color: #e2b032;
+ 
+}
+
+/* Dropdown options */
+
+.admin-order-status-select option {
+  padding: 10px;
+  background: #ffffff;
+  color: #374151;
+  font-size: 13px;
+}
+
+/* Disabled */
+
+.admin-order-status-select:disabled {
+  background-color: #f3f4f6;
+  color: #9ca3af;
+  border-color: #e5e7eb;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+/* =========================================
+   FINAL STATUS TEXT
+========================================= */
+
+.admin-order-final-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 34px;
+  padding: 0 10px;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+
+  background: #f9fafb;
+  color: #9ca3af;
+
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 /* =========================================

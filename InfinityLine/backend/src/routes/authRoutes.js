@@ -46,6 +46,7 @@ const publicUser = (user) => ({
   name: user.name,
   email: user.email,
   mobile: user.mobile,
+  role: user.role || "customer",
 });
 
 // welcome message //

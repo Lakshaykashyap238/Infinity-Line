@@ -1,20 +1,14 @@
 
 import "./global.css";
+
 import {
   BrowserRouter,
   Routes,
   Route,
   useLocation,
   useNavigate,
+  Navigate,
 } from "react-router-dom";
-
-import {
-  LayoutDashboard,
-  ShoppingBag,
-  Package,
-  Users,
-  MoreHorizontal,
-} from "lucide-react";
 
 import { useEffect, useRef, useState } from "react";
 
@@ -44,8 +38,11 @@ import Checkout from "./pages/checkout";
 import CheckoutHeader from "./components/checkoutheader";
 import CheckoutFooter from "./components/checkoutfooter";
 import OrderTracker from "./components/OrderTracker";
+
 import AdminDashboard from "./components/admin/adminDashboard";
-import AdminOrders from "./components/admin/AdminOrders";
+import AdminOrders from "./components/admin/adminOrders";
+import AdminLogin from "./components/admin/adminLogin";
+
 import ForgotPassword from "./pages/forgotPassword";
 
 import PrivacyPolicy from "./components/PrivacyPolicy";
@@ -55,62 +52,102 @@ import { useAuth } from "./context/AuthContext";
 
 import "./App.css";
 
-function AdminBottomNav() {
-  const location = useLocation();
-  const navigate = useNavigate();
+const API_BASE_URL = "http://localhost:5000/api";
 
-  const isActive = (path) => {
-    if (path === "/admin") {
-      return location.pathname === "/admin";
+/* =========================================
+   ADMIN PROTECTED ROUTE
+========================================= */
+
+function AdminProtectedRoute({ children }) {
+  const token = localStorage.getItem("infinityLineAdminToken");
+
+  const [status, setStatus] = useState(
+    token ? "checking" : "unauthorized"
+  );
+
+  useEffect(() => {
+    if (!token) {
+      setStatus("unauthorized");
+      return;
     }
 
-    return location.pathname.startsWith(path);
-  };
+    let active = true;
 
-  return (
-    <nav className="admin-bottom-nav">
-      <button
-        className={isActive("/admin") ? "active" : ""}
-        onClick={() => navigate("/admin")}
-      >
-        <LayoutDashboard size={21} />
-        <span>Dashboard</span>
-      </button>
+    const verifyAdmin = async () => {
+      try {
+        const response = await fetch(
+          `${API_BASE_URL}/admin/overview`,
+          {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
 
-      <button
-        className={isActive("/admin/orders") ? "active" : ""}
-        onClick={() => navigate("/admin/orders")}
-      >
-        <ShoppingBag size={21} />
-        <span>Orders</span>
-      </button>
+        if (!active) return;
 
-      <button
-        className={isActive("/admin/products") ? "active" : ""}
-        onClick={() => navigate("/admin/products")}
-      >
-        <Package size={21} />
-        <span>Products</span>
-      </button>
+        if (response.status === 401 || response.status === 403) {
+          localStorage.removeItem("infinityLineAdminToken");
+          localStorage.removeItem("infinityLineAdminUser");
 
-      <button
-        className={isActive("/admin/customers") ? "active" : ""}
-        onClick={() => navigate("/admin/customers")}
-      >
-        <Users size={21} />
-        <span>Customers</span>
-      </button>
+          setStatus("unauthorized");
+          return;
+        }
 
-      <button
-        className={isActive("/admin/more") ? "active" : ""}
-        onClick={() => navigate("/admin/more")}
-      >
-        <MoreHorizontal size={21} />
-        <span>More</span>
-      </button>
-    </nav>
-  );
+        if (!response.ok) {
+          setStatus("error");
+          return;
+        }
+
+        setStatus("authorized");
+
+      } catch (error) {
+        console.error("Admin verification error:", error);
+
+        if (active) {
+          setStatus("error");
+        }
+      }
+    };
+
+    verifyAdmin();
+
+    return () => {
+      active = false;
+    };
+  }, [token]);
+
+  if (status === "unauthorized") {
+    return <Navigate to="/admin" replace />;
+  }
+
+  if (status === "checking") {
+    return (
+      <div className="admin-route-loading">
+        Verifying admin access...
+      </div>
+    );
+  }
+
+  if (status === "error") {
+    return (
+      <div className="admin-route-loading">
+        <p>Unable to verify admin access.</p>
+
+        <button onClick={() => window.location.reload()}>
+          Try Again
+        </button>
+      </div>
+    );
+  }
+
+  return children;
 }
+
+/* =========================================
+   MAIN APP CONTENT
+========================================= */
 
 function AppContent() {
   const location = useLocation();
@@ -130,6 +167,9 @@ function AppContent() {
   const lastScrollY = useRef(0);
 
   const isCheckoutPage = location.pathname === "/checkout";
+
+  const isAdminLogin = location.pathname === "/admin";
+
   const isAdminPage = location.pathname.startsWith("/admin");
 
   useEffect(() => {
@@ -183,6 +223,9 @@ function AppContent() {
 
       <main>
         <Routes>
+
+          {/* CUSTOMER ROUTES */}
+
           <Route
             path="/"
             element={
@@ -236,20 +279,56 @@ function AppContent() {
 
           <Route path="/terms" element={<TermsConditions />} />
 
-          <Route path="/admin" element={<AdminDashboard />} />
 
-          <Route path="/admin/orders" element={<AdminOrders />} />
+          {/* ADMIN ROUTES */}
+
+          <Route
+            path="/admin"
+            element={<AdminLogin />}
+          />
+
+          <Route
+            path="/admin/dashboard"
+            element={
+              <AdminProtectedRoute>
+                <AdminDashboard />
+              </AdminProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin/orders"
+            element={
+              <AdminProtectedRoute>
+                <AdminOrders />
+              </AdminProtectedRoute>
+            }
+          />
+
+
+          {/* UNKNOWN ADMIN ROUTES */}
+
+          <Route
+            path="/admin/*"
+            element={<Navigate to="/admin" replace />}
+          />
+
         </Routes>
       </main>
 
-      {isAdminPage && <AdminBottomNav />}
+      {/* ADMIN BOTTOM NAVIGATION REMOVED */}
 
       {!isCheckoutPage && !isAdminPage && <Footer />}
 
       {isCheckoutPage && <CheckoutFooter />}
+
     </>
   );
 }
+
+/* =========================================
+   ROOT APP
+========================================= */
 
 function App() {
   return (

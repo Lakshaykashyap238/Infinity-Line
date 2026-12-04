@@ -12,7 +12,11 @@ import cartRoutes from "./routes/cartRoutes.js";
 import addressRoutes from "./routes/addressRoutes.js";
 import ratingRoutes from "./routes/ratingRoutes.js";
 import orderRoutes from "./routes/orderRoutes.js";
-
+import adminRoutes from "./routes/adminRoutes.js";
+import authMiddleware from "./middleware/authMiddleware.js";
+import adminMiddleware from "./middleware/adminMiddleware.js";
+import adminAuthRoutes from "./routes/adminAuthRoutes.js";
+import adminOrderRoutes from "./routes/adminOrderRoutes.js";
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
 const app = express();
 
@@ -44,6 +48,9 @@ app.use("/api/cart", cartRoutes);
 app.use("/api/addresses", addressRoutes);
 app.use("/api/ratings", ratingRoutes);
 app.use("/api/orders", orderRoutes);
+app.use("/api/admin/auth", adminAuthRoutes);
+app.use("/api/admin",authMiddleware,adminMiddleware,adminRoutes);
+app.use("/api/admin/orders", authMiddleware, adminMiddleware, adminOrderRoutes);
 const PORT = process.env.PORT || 5000;
 
 async function startServer() {

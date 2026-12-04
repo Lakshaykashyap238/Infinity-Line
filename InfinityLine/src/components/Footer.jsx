@@ -1,7 +1,7 @@
 import "./Footer.css";
 import { Link } from "react-router-dom";
 
-const WHATSAPP_NUMBER = "7876846613";
+const WHATSAPP_NUMBER = "+91  98053 02928";
 
 function Footer() {
   const backToTop = () => {

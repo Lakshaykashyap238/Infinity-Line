@@ -1238,8 +1238,8 @@ sizes:["S","M","L","XL","2XL","3XL"],
     category: ["t-shirt","trending", "gents"],
     gender: "gents",
     image: "/images/halfsleevShirt1.jpg",
-    price: 799,
-    oldPrice: 1199,
+    price: 299,
+    oldPrice: 399,
    
 sizes:["S","M","L","XL","2XL","3XL"],
 

@@ -400,4 +400,103 @@ router.patch("/:orderId/cancel", async (req, res) => {
   }
 });
 
+
+
+
+/* =====================================
+   PATCH /api/orders/:orderId/return-exchange
+   CUSTOMER RETURN / EXCHANGE REQUEST
+===================================== */
+
+router.patch("/:orderId/return-exchange", async (req, res) => {
+  try {
+    const type = String(req.body?.type || "")
+      .trim()
+      .toLowerCase();
+
+    const reason = String(req.body?.reason || "").trim();
+
+    if (!["return", "exchange"].includes(type)) {
+      return res.status(400).json({
+        success: false,
+        message: "Please select a valid return or exchange option.",
+      });
+    }
+
+    if (!reason) {
+      return res.status(400).json({
+        success: false,
+        message: "Please provide a reason for your request.",
+      });
+    }
+
+    const order = await Order.findOne({
+      orderId: req.params.orderId,
+      user: req.user._id,
+    });
+
+    if (!order) {
+      return res.status(404).json({
+        success: false,
+        message: "Order not found.",
+      });
+    }
+
+    if (order.status !== "Delivered" || !order.deliveredAt) {
+      return res.status(400).json({
+        success: false,
+        message: "Return or exchange is available only for delivered orders.",
+      });
+    }
+
+    const currentTime = Date.now();
+    const returnDeadline =
+      order.deliveredAt.getTime() + 7 * 24 * 60 * 60 * 1000;
+
+    if (currentTime > returnDeadline) {
+      return res.status(400).json({
+        success: false,
+        message: "The 7-day return/exchange request period has expired.",
+      });
+    }
+
+    const existingRequest = order.returnExchange;
+
+    if (
+      existingRequest &&
+      !["not_requested", "rejected"].includes(existingRequest.status)
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "A return or exchange request already exists for this order.",
+      });
+    }
+
+    order.returnExchange = {
+      type,
+      status: "pending",
+      reason,
+      requestedAt: new Date(),
+      reviewedAt: null,
+      adminNote: "",
+      completedAt: null,
+    };
+
+    await order.save();
+
+    return res.status(200).json({
+      success: true,
+      message: `${type === "return" ? "Return" : "Exchange"} request submitted successfully.`,
+      order,
+    });
+  } catch (error) {
+    console.error("Customer return/exchange request error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to submit your return/exchange request.",
+    });
+  }
+});
+
 export default router;

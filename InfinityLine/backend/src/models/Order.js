@@ -7,46 +7,13 @@ import mongoose from "mongoose";
 
 const orderItemSchema = new mongoose.Schema(
   {
-    productId: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-
-    name: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-
-    image: {
-      type: String,
-      required: true,
-    },
-
-    price: {
-      type: Number,
-      required: true,
-      min: 0,
-    },
-
-    quantity: {
-      type: Number,
-      required: true,
-      min: 1,
-    },
-
-    selectedSize: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-
-    selectedColor: {
-      type: String,
-      required: true,
-      trim: true,
-    },
+    productId: { type: String, required: true, trim: true },
+    name: { type: String, required: true, trim: true },
+    image: { type: String, required: true },
+    price: { type: Number, required: true, min: 0 },
+    quantity: { type: Number, required: true, min: 1 },
+    selectedSize: { type: String, required: true, trim: true },
+    selectedColor: { type: String, required: true, trim: true },
   },
   { _id: false }
 );
@@ -57,48 +24,13 @@ const orderItemSchema = new mongoose.Schema(
 
 const orderAddressSchema = new mongoose.Schema(
   {
-    fullName: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-
-    mobile: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-
-    house: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-
-    area: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-
-    city: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-
-    state: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-
-    pincode: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-
+    fullName: { type: String, required: true, trim: true },
+    mobile: { type: String, required: true, trim: true },
+    house: { type: String, required: true, trim: true },
+    area: { type: String, required: true, trim: true },
+    city: { type: String, required: true, trim: true },
+    state: { type: String, required: true, trim: true },
+    pincode: { type: String, required: true, trim: true },
     label: {
       type: String,
       enum: ["Home", "Office", "Other"],
@@ -114,21 +46,40 @@ const orderAddressSchema = new mongoose.Schema(
 
 const orderStatusHistorySchema = new mongoose.Schema(
   {
+    status: { type: String, required: true },
+    message: { type: String, trim: true, default: "" },
+    updatedAt: { type: Date, default: Date.now },
+  },
+  { _id: false }
+);
+
+// =========================
+// RETURN / EXCHANGE REQUEST
+// =========================
+
+const returnExchangeSchema = new mongoose.Schema(
+  {
+    type: {
+      type: String,
+      enum: ["return", "exchange"],
+      default: null,
+    },
     status: {
       type: String,
-      required: true,
+      enum: [
+        "not_requested",
+        "pending",
+        "approved",
+        "rejected",
+        "completed",
+      ],
+      default: "not_requested",
     },
-
-    message: {
-      type: String,
-      trim: true,
-      default: "",
-    },
-
-    updatedAt: {
-      type: Date,
-      default: Date.now,
-    },
+    reason: { type: String, trim: true, default: "" },
+    requestedAt: { type: Date, default: null },
+    reviewedAt: { type: Date, default: null },
+    adminNote: { type: String, trim: true, default: "" },
+    completedAt: { type: Date, default: null },
   },
   { _id: false }
 );
@@ -146,7 +97,6 @@ const orderSchema = new mongoose.Schema(
       trim: true,
     },
 
-    // Authenticated user who placed the order
     user: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
@@ -154,7 +104,6 @@ const orderSchema = new mongoose.Schema(
       index: true,
     },
 
-    // Ordered products
     items: {
       type: [orderItemSchema],
       required: true,
@@ -164,13 +113,11 @@ const orderSchema = new mongoose.Schema(
       },
     },
 
-    // Permanent delivery address snapshot
     address: {
       type: orderAddressSchema,
       required: true,
     },
 
-    // Payment information
     paymentMethod: {
       type: String,
       enum: ["cod", "online"],
@@ -183,26 +130,10 @@ const orderSchema = new mongoose.Schema(
       default: "pending",
     },
 
-    // Order amount details
-    itemsTotal: {
-      type: Number,
-      required: true,
-      min: 0,
-    },
+    itemsTotal: { type: Number, required: true, min: 0 },
+    deliveryCharge: { type: Number, required: true, min: 0 },
+    orderTotal: { type: Number, required: true, min: 0 },
 
-    deliveryCharge: {
-      type: Number,
-      required: true,
-      min: 0,
-    },
-
-    orderTotal: {
-      type: Number,
-      required: true,
-      min: 0,
-    },
-
-    // Current order status
     status: {
       type: String,
       enum: [
@@ -217,7 +148,14 @@ const orderSchema = new mongoose.Schema(
       index: true,
     },
 
-    // Complete tracking history
+    deliveredAt: { type: Date, default: null },
+    salesEligibleAt: { type: Date, default: null },
+
+    returnExchange: {
+      type: returnExchangeSchema,
+      default: () => ({}),
+    },
+
     statusHistory: {
       type: [orderStatusHistorySchema],
       default: [],
@@ -234,6 +172,26 @@ const orderSchema = new mongoose.Schema(
       default: "",
     },
 
+    // Status before cancellation, used for safe restoration
+    cancelledFromStatus: {
+      type: String,
+      enum: [
+        "Ordered",
+        "Confirmed",
+        "Shipped",
+        "Out for Delivery",
+        null,
+      ],
+      default: null,
+    },
+
+    // Additional explanation when reason is Other
+    cancellationDetails: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+
     orderDate: {
       type: Date,
       default: Date.now,
@@ -243,10 +201,6 @@ const orderSchema = new mongoose.Schema(
     timestamps: true,
   }
 );
-
-// =========================
-// MODEL
-// =========================
 
 const Order = mongoose.model("Order", orderSchema);
 
