@@ -1,9 +1,14 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
+import {
+  Eye,
+  EyeOff,
+  LockKeyhole,
+  Mail,
+} from "lucide-react";
 
-import "./AdminLogin.css";
+import "./adminLogin.css";
 
 const API_BASE_URL = "http://localhost:5000/api";
 
@@ -52,7 +57,9 @@ function AdminLogin() {
       }
 
       if (data.user?.role !== "admin" || !data.token) {
-        throw new Error("Invalid admin authentication response.");
+        throw new Error(
+          "Invalid admin authentication response."
+        );
       }
 
       localStorage.setItem(
@@ -68,7 +75,6 @@ function AdminLogin() {
       navigate("/admin/dashboard", {
         replace: true,
       });
-
     } catch (error) {
       setError(
         error.message || "Something went wrong. Please try again."
@@ -82,11 +88,13 @@ function AdminLogin() {
     <div className="admin-login-page">
       <div className="admin-login-card">
 
+        {/* BRAND */}
         <div className="admin-login-brand">
           <h1>INFINITY LINE</h1>
           <span>ADMINISTRATION</span>
         </div>
 
+        {/* HEADING */}
         <div className="admin-login-heading">
           <div className="admin-login-icon">
             <LockKeyhole size={25} />
@@ -99,8 +107,13 @@ function AdminLogin() {
           </p>
         </div>
 
-        <form onSubmit={handleSubmit}>
+        {/* LOGIN FORM */}
+        <form
+          className="admin-login-form"
+          onSubmit={handleSubmit}
+        >
 
+          {/* EMAIL */}
           <div className="admin-login-field">
             <label htmlFor="admin-email">
               Email Address
@@ -121,6 +134,7 @@ function AdminLogin() {
             </div>
           </div>
 
+          {/* PASSWORD */}
           <div className="admin-login-field">
             <label htmlFor="admin-password">
               Password
@@ -142,7 +156,9 @@ function AdminLogin() {
               <button
                 type="button"
                 className="admin-password-toggle"
-                onClick={() => setShowPassword(!showPassword)}
+                onClick={() =>
+                  setShowPassword((previous) => !previous)
+                }
                 aria-label={
                   showPassword ? "Hide password" : "Show password"
                 }
@@ -156,12 +172,17 @@ function AdminLogin() {
             </div>
           </div>
 
+          {/* ERROR */}
           {error && (
-            <div className="admin-login-error">
+            <div
+              className="admin-login-error"
+              role="alert"
+            >
               {error}
             </div>
           )}
 
+          {/* SUBMIT */}
           <button
             type="submit"
             className="admin-login-submit"
@@ -172,6 +193,7 @@ function AdminLogin() {
 
         </form>
 
+        {/* FOOTER */}
         <div className="admin-login-footer">
           Authorized personnel only
         </div>
