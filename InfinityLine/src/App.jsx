@@ -43,7 +43,7 @@ import AdminDashboard from "./components/admin/adminDashboard";
 import AdminOrders from "./components/admin/adminOrders";
 import AdminLogin from "./components/admin/adminLogin";
 
-import ForgotPassword from "./pages/forgotPassword";
+import ForgotPassword from "./pages/ForgotPassword";
 
 import PrivacyPolicy from "./components/PrivacyPolicy";
 import TermsConditions from "./components/TermsConditions";
