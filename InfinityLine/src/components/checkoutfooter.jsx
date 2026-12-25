@@ -1,6 +1,6 @@
 import { ArrowUp } from "lucide-react";
 import { Link } from "react-router-dom";
-import "./CheckoutFooter.css";
+import "./checkoutfooter.css";
 
 function CheckoutFooter() {
   const handleBackToTop = () => {
