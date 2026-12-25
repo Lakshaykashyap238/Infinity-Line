@@ -10,7 +10,7 @@ import ProductCard from "../components/ProductCard";
 import NotFoundDog from "../components/NotFoundDog";
 
 import "./searchResults.css";
-import "./searchNotFound.css";
+import "./SearchNotfound.css";
 
 const SORT_OPTIONS = [
   { value: "relevance", label: "Relevance" },

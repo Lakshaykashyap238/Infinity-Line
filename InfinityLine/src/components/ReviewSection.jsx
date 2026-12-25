@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import StarRating from "./StarRating";
-import RatingSummary from "./RatingSummary";
+import RatingSummary from "./Ratingsummary";
 import "./ReviewSection.css";
 
 const STAR_LABELS = ["", "Poor", "Fair", "Good", "Very good", "Excellent"];
