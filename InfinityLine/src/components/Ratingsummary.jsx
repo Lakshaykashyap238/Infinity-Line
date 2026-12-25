@@ -1,5 +1,5 @@
 import StarRating from "./StarRating";
-import "./RatingSummary.css";
+import "./Ratingsummary.css";
 
 // breakdown = { 5: 770, 4: 282, 3: 128, 2: 64, 1: 40 }  (number of ratings per star)
 function RatingSummary({ rating, reviewCount, breakdown }) {
