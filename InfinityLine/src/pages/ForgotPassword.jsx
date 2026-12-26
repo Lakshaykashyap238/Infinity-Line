@@ -36,13 +36,13 @@ const apiRequest = async (endpoint, body) => {
 
 const api = {
   sendOtp: (email) =>
-    apiRequest("/forgot-password", { email }),
+    apiRequest("auth/forgot-password", { email }),
 
   verifyOtp: (email, otp) =>
-    apiRequest("/verify-otp", { email, otp }),
+    apiRequest("auth/verify-otp", { email, otp }),
 
   resetPassword: (email, resetToken, newPassword) =>
-    apiRequest("/reset-password", {
+    apiRequest("auth/reset-password", {
       email,
       resetToken,
       newPassword,
