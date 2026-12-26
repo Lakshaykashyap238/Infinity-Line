@@ -11,7 +11,7 @@ const RESEND_SECONDS = 60;
 /* ================= API FUNCTIONS ================= */
 
 const apiRequest = async (endpoint, body) => {
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+  const response = await fetch(`${API_BASE}${endpoint}`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
