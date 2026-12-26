@@ -21,7 +21,7 @@ const cartApi = async (endpoint, options = {}) => {
     throw new Error("Please login to sync your cart.");
   }
 
-  const response = await fetch(`${API_BASE_URL}/cart${endpoint}`, {
+  const response = await fetch(`${API_BASE}/cart${endpoint}`, {
     ...options,
     headers: {
       "Content-Type": "application/json",
