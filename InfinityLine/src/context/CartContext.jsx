@@ -11,8 +11,7 @@ import { useAuth } from "./AuthContext";
 import { getAuthToken } from "../utils/auth";
 
 const CartContext = createContext();
-
-const API_BASE_URL = "http://localhost:5000/api";
+const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 const LEGACY_GUEST_CART_KEY = "infinityLineGuestCart";
 
 const cartApi = async (endpoint, options = {}) => {
